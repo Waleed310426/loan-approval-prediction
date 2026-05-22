@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التنبؤ بموافقة القروض - Web Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">📊</span>
+                    <h2>Machine Learning</h2>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" id="btn-predict-view">
+                    <span class="icon">📝</span>
+                    توقع فردي
+                </button>
+                <button class="nav-item" id="btn-batch-view">
+                    <span class="icon">📁</span>
+                    توقع دفعات (CSV)
+                </button>
+                <button class="nav-item" id="btn-about-view">
+                    <span class="icon">👨‍💻</span>
+                    فريق العمل
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="theme-toggle">
+                    <button id="theme-switch">🌙 الوضع الليلي</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1 class="gradient-text">مشروع مقرر تعلم الآلة</h1>
+                <p>نظام ذكي للتنبؤ بالموافقة على القروض</p>
+            </header>
+
+            <!-- Single Prediction Frame -->
+            <section id="predict-frame" class="frame active">
+                <div class="form-container card">
+                    <div class="grid-inputs">
+                        <div class="input-group">
+                            <label>اسم مقدم الطلب</label>
+                            <input type="text" id="applicant_name" placeholder="أدخل اسم مقدم الطلب">
+                        </div>
+                        <div class="input-group">
+                            <label>عدد أفراد الأسرة (المعالين)</label>
+                            <input type="number" id="no_of_dependents" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label>المستوى التعليمي</label>
+                            <select id="education">
+                                <option value="0">Graduate (خريج)</option>
+                                <option value="1">Not Graduate (غير خريج)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>هل لديك عمل حر؟</label>
+                            <select id="self_employed">
+                                <option value="1">Yes (نعم)</option>
+                                <option value="0">No (لا)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>إجمالي الدخل السنوي</label>
+                            <input type="number" id="income_annum" placeholder="0.0">
+                        </div>
+                        <div class="input-group">
+                            <label>مبلغ القرض المطلوب</label>
+                            <input type="number" id="loan_amount" placeholder="0.0">
+                        </div>
+                        <div class="input-group">
+                            <label>مدة القرض (بالسنوات)</label>
+                            <input type="number" id="loan_term" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label>درجة الائتمان (CIBIL)</label>
+                            <input type="number" id="cibil_score" placeholder="300-900">
+                        </div>
+                        <div class="input-group">
+                            <label>قيمة الأصول السكنية</label>
+                            <input type="number" id="residential_assets_value" placeholder="0.0">
+                        </div>
+                        <div class="input-group">
+                            <label>قيمة الأصول التجارية</label>
+                            <input type="number" id="commercial_assets_value" placeholder="0.0">
+                        </div>
+                        <div class="input-group">
+                            <label>قيمة الأصول الفاخرة</label>
+                            <input type="number" id="luxury_assets_value" placeholder="0.0">
+                        </div>
+                        <div class="input-group">
+                            <label>قيمة أرصدة البنك</label>
+                            <input type="number" id="bank_asset_value" placeholder="0.0">
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button id="btn-predict" class="btn btn-primary">تحليل القرض والتوقع</button>
+                        <button id="btn-clear" class="btn btn-secondary">إعادة تعيين الحقول</button>
+                    </div>
+
+                    <div id="result-display" class="result-display hidden">
+                        <h3 id="result-text"></h3>
+                        <p id="prob-text"></p>
+                        <div id="reason-box" class="reason-box hidden">
+                            <p id="reason-text"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Batch Prediction Frame -->
+            <section id="batch-frame" class="frame">
+                <div class="batch-container card">
+                    <div class="upload-section">
+                        <p>ارفع ملف CSV لمعالجة دفعات من البيانات</p>
+                        <input type="file" id="csv-upload" accept=".csv" hidden>
+                        <button onclick="document.getElementById('csv-upload').click()" class="btn btn-primary">اختيار
+                            ملف البيانات</button>
+                    </div>
+
+                    <div class="results-visuals hidden" id="batch-results">
+                        <div class="table-wrapper">
+                            <table id="results-table">
+                                <thead>
+                                    <tr>
+                                        <th>اسم العميل</th>
+                                        <th>درجة الائتمان</th>
+                                        <th>حالة التوقع</th>
+                                        <th>نسبة الثقة</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="batchChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="export-actions hidden" id="export-section">
+                        <button id="btn-export" class="btn btn-success">حفظ النتائج (CSV)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Team Frame -->
+            <section id="about-frame" class="frame">
+                <div class="team-container">
+                    
+                    <!-- Waleed's Profile (Right) -->
+                    <div class="developer-profile card">
+                        <img src="/static/developer.jpg" alt="وليد العنسي" class="developer-img" onerror="this.src='https://ui-avatars.com/api/?name=Waleed+Al-Ansi&background=3b82f6&color=fff&size=150'">
+                        <h2 class="developer-name">م. وليد محسن العنسي</h2>
+                        <h3 class="developer-title">مطور تقني متعدد المهارات</h3>
+                        <p class="developer-subtitle">طالب سنة رابعة - تقنية المعلومات</p>
+                        
+                        <div class="excellence-point">
+                            <h4>⭐ هندسة الحلول الذكية</h4>
+                            <p>متخصص في تحويل البيانات المعقدة إلى أنظمة تفاعلية ونماذج ذكاء اصطناعي تدعم اتخاذ القرار، مع التميز في بناء بنى تحتية برمجية وشبكية تتسم بالأمان العالي والموثوقية.</p>
+                        </div>
+
+                        <div class="skills-grid">
+                            <div class="skill-card">
+                                <h5>💻 تطوير الويب والموبايل</h5>
+                                <p>بناء أنظمة ويب وتطبيقات موبايل متكاملة، مع تركيز على الواجهات الخلفية وقواعد البيانات.</p>
+                            </div>
+                            <div class="skill-card">
+                                <h5>📊 تحليل البيانات وتعلم الآلة</h5>
+                                <p>استخراج وتحليل البيانات وتصميم نماذج تنبؤية لاتخاذ قرارات مدعومة بأدلة.</p>
+                            </div>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="https://waleed-al-ansi-cv.netlify.app/" target="_blank" class="social-icon website" title="Website">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/waleed-al-ansi-4bb892289" target="_blank" class="social-icon linkedin" title="LinkedIn">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                            </a>
+                            <a href="https://github.com/Waleed310426" target="_blank" class="social-icon github" title="GitHub">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.45-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                            </a>
+                            <a href="https://wa.me/773157823" target="_blank" class="social-icon whatsapp" title="WhatsApp">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-5.46-4.45-9.91-9.91-9.91zm5.44 14.24c-.23.64-1.29 1.21-1.79 1.26-.45.05-1.03.18-3.23-.73-2.65-1.09-4.34-3.83-4.47-4.01-.13-.18-1.07-1.42-1.07-2.71 0-1.29.67-1.92.91-2.18.23-.25.51-.31.68-.31.17 0 .34 0 .48.02.15.02.35-.06.54.41.19.48.66 1.62.72 1.74.06.12.1.26.02.43-.08.17-.12.28-.24.42-.12.14-.25.31-.35.41-.12.12-.25.25-.11.49.14.24.63 1.04 1.36 1.68.94.83 1.72 1.08 1.96 1.19.24.12.38.1.52-.06.14-.17.61-.71.77-.96.16-.24.32-.2.54-.12.22.08 1.41.67 1.65.79.24.12.4.18.46.28.06.1.06.59-.17 1.23z"/></svg>
+                            </a>
+                            <a href="https://www.facebook.com/waleed.mohsen.al.ansi" target="_blank" class="social-icon facebook" title="Facebook">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m13 2h-2.5A3.5 3.5 0 0 0 12 8.5V11h-2v3h2v7h3v-7h3v-3h-3V9a1 1 0 0 1 1-1h2V5z"/></svg>
+                            </a>
+                            <a href="mailto:Waleedalansi2023@gmail.com" class="social-icon email" title="Email">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            </a>
+                            <a href="tel:773157823" class="social-icon phone" title="Phone">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Oqba's Profile (Left) -->
+                    <div class="developer-profile card">
+                        <img src="/static/developer1.jpg" alt="عقبة العديني" class="developer-img" onerror="this.src='https://ui-avatars.com/api/?name=Oqba+Alodinee&background=10b981&color=fff&size=150'">
+                        <h2 class="developer-name">م. عقبة العديني</h2>
+                        <h3 class="developer-title">مطور تقني متعدد المهارات</h3>
+                        <p class="developer-subtitle">طالب سنة رابعة - تقنية المعلومات</p>
+                        
+                        <div class="excellence-point">
+                            <h4>⭐ التميز البرمجي (Laravel)</h4>
+                            <p>متخصص في تطوير تطبيقات ومواقع الويب باستخدام إطار العمل Laravel. أمتلك خبرة واسعة في بناء الأنظمة الإلكترونية المتكاملة وتطوير الواجهات الخلفية وربط قواعد البيانات بكفاءة عالية، مما يضمن أداءً مستقراً وموثوقاً.</p>
+                        </div>
+
+                        <div class="skills-grid">
+                            <div class="skill-card">
+                                <h5>💻 تطوير الواجهات الخلفية (Backend)</h5>
+                                <p>بناء وهندسة أنظمة قوية ومستقرة قابلة للتوسع تلبي متطلبات الأعمال المعقدة.</p>
+                            </div>
+                            <div class="skill-card">
+                                <h5>🗄️ قواعد البيانات والأنظمة</h5>
+                                <p>تصميم وتطوير هياكل قواعد بيانات متقدمة مع التركيز على الأداء العالي والأمان.</p>
+                            </div>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="https://wa.me/967734090219" target="_blank" class="social-icon whatsapp" title="WhatsApp">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-5.46-4.45-9.91-9.91-9.91zm5.44 14.24c-.23.64-1.29 1.21-1.79 1.26-.45.05-1.03.18-3.23-.73-2.65-1.09-4.34-3.83-4.47-4.01-.13-.18-1.07-1.42-1.07-2.71 0-1.29.67-1.92.91-2.18.23-.25.51-.31.68-.31.17 0 .34 0 .48.02.15.02.35-.06.54.41.19.48.66 1.62.72 1.74.06.12.1.26.02.43-.08.17-.12.28-.24.42-.12.14-.25.31-.35.41-.12.12-.25.25-.11.49.14.24.63 1.04 1.36 1.68.94.83 1.72 1.08 1.96 1.19.24.12.38.1.52-.06.14-.17.61-.71.77-.96.16-.24.32-.2.54-.12.22.08 1.41.67 1.65.79.24.12.4.18.46.28.06.1.06.59-.17 1.23z"/></svg>
+                            </a>
+                            <a href="mailto:oalodinee@gmail.com" class="social-icon email" title="Email">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            </a>
+                            <a href="tel:967734090219" class="social-icon phone" title="Phone">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

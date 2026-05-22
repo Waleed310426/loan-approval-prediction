@@ -1,0 +1,120 @@
+{
+	"info": {
+		"_postman_id": "f5e4d3c2-b1a0-4c9d-8e7f-6a5b4c3d2e1f",
+		"name": "Loan Approval System API",
+		"description": "API collection for testing the Loan Approval Prediction System (FastAPI Backend)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Root - Check GUI",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						""
+					]
+				},
+				"description": "Access the main web dashboard"
+			},
+			"response": []
+		},
+		{
+			"name": "Model Info",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/model-info",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"model-info"
+					]
+				},
+				"description": "Get information about the currently loaded best model"
+			},
+			"response": []
+		},
+		{
+			"name": "Predict Loan - Approved Case",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"no_of_dependents\": 2,\n    \"education\": 0,\n    \"self_employed\": 0,\n    \"income_annum\": 8000000,\n    \"loan_amount\": 2000000,\n    \"loan_term\": 10,\n    \"cibil_score\": 800,\n    \"residential_assets_value\": 5000000,\n    \"commercial_assets_value\": 2000000,\n    \"luxury_assets_value\": 10000000,\n    \"bank_asset_value\": 4000000\n}"
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/predict",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"predict"
+					]
+				},
+				"description": "Predict loan approval for a high-income, high-cibil applicant"
+			},
+			"response": []
+		},
+		{
+			"name": "Predict Loan - Rejected Case",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"no_of_dependents\": 5,\n    \"education\": 1,\n    \"self_employed\": 1,\n    \"income_annum\": 100000,\n    \"loan_amount\": 9000000,\n    \"loan_term\": 2,\n    \"cibil_score\": 300,\n    \"residential_assets_value\": 100000,\n    \"commercial_assets_value\": 0,\n    \"luxury_assets_value\": 0,\n    \"bank_asset_value\": 50000\n}"
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/predict",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"predict"
+					]
+				},
+				"description": "Predict loan rejection for a low-cibil, high-loan applicant"
+			},
+			"response": []
+		}
+	]
+}
