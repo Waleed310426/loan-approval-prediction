@@ -1,0 +1,47 @@
+\begin{table}[htbp]
+\centering
+\caption{Feature Ablation Results Across Models on Identical Splits}
+\label{tab:ablation}
+\begin{tabular}{llllll}
+\toprule
+model & feature\_set & cv\_f1\_macro\_mean & test\_f1\_macro & test\_roc\_auc & delta\_test\_f1\_vs\_full \\
+\midrule
+KNN & all\_14\_features & 0.910905 & 0.915236 & 0.980608 & 0.0 \\
+KNN & raw\_11\_only\_no\_engineered & 0.906906 & 0.912757 & 0.975573 & -0.002479 \\
+KNN & without\_cibil\_score & 0.496449 & 0.470468 & 0.554121 & -0.444768 \\
+KNN & without\_asset\_features & 0.927244 & 0.933571 & 0.987045 & 0.018335 \\
+KNN & cibil\_and\_term\_only & 0.944977 & 0.957466 & 0.971378 & 0.04223 \\
+KNN & cibil\_score\_only & 0.940929 & 0.958068 & 0.969891 & 0.042832 \\
+Logistic Regression & all\_14\_features & 0.910106 & 0.912319 & 0.973495 & 0.0 \\
+Logistic Regression & raw\_11\_only\_no\_engineered & 0.91131 & 0.918634 & 0.973728 & 0.006315 \\
+Logistic Regression & without\_cibil\_score & 0.41173 & 0.431524 & 0.572044 & -0.480796 \\
+Logistic Regression & without\_asset\_features & 0.909058 & 0.913516 & 0.973646 & 0.001197 \\
+Logistic Regression & cibil\_and\_term\_only & 0.914355 & 0.924113 & 0.973652 & 0.011794 \\
+Logistic Regression & cibil\_score\_only & 0.921743 & 0.937684 & 0.970553 & 0.025365 \\
+SVM & all\_14\_features & 0.947427 & 0.95752 & 0.994027 & 0.0 \\
+SVM & raw\_11\_only\_no\_engineered & 0.941385 & 0.946441 & 0.991575 & -0.011079 \\
+SVM & without\_cibil\_score & 0.495175 & 0.448017 & 0.545714 & -0.509502 \\
+SVM & without\_asset\_features & 0.961353 & 0.96637 & 0.995525 & 0.00885 \\
+SVM & cibil\_and\_term\_only & 0.937928 & 0.957074 & 0.989511 & -0.000446 \\
+SVM & cibil\_score\_only & 0.946571 & 0.964332 & 0.970856 & 0.006812 \\
+Random Forest & all\_14\_features & 0.997195 & 0.998754 & 1.0 & 0.0 \\
+Random Forest & raw\_11\_only\_no\_engineered & 0.964942 & 0.975074 & 0.998379 & -0.023681 \\
+Random Forest & without\_cibil\_score & 0.404139 & 0.399534 & 0.593663 & -0.59922 \\
+Random Forest & without\_asset\_features & 0.995631 & 0.995009 & 0.994403 & -0.003746 \\
+Random Forest & cibil\_and\_term\_only & 0.952441 & 0.961244 & 0.990473 & -0.037511 \\
+Random Forest & cibil\_score\_only & 0.948149 & 0.96558 & 0.968145 & -0.033174 \\
+Shallow Decision Tree & all\_14\_features & 0.999688 & 1.0 & 1.0 & 0.0 \\
+Shallow Decision Tree & raw\_11\_only\_no\_engineered & 0.962712 & 0.968372 & 0.993158 & -0.031628 \\
+Shallow Decision Tree & without\_cibil\_score & 0.416172 & 0.423882 & 0.590888 & -0.576118 \\
+Shallow Decision Tree & without\_asset\_features & 0.994077 & 0.995009 & 0.995286 & -0.004991 \\
+Shallow Decision Tree & cibil\_and\_term\_only & 0.950796 & 0.959968 & 0.990298 & -0.040032 \\
+Shallow Decision Tree & cibil\_score\_only & 0.947825 & 0.964332 & 0.970623 & -0.035668 \\
+XGBoost & all\_14\_features & 0.997198 & 0.996263 & 0.999959 & 0.0 \\
+XGBoost & raw\_11\_only\_no\_engineered & 0.977237 & 0.983788 & 0.998589 & -0.012475 \\
+XGBoost & without\_cibil\_score & 0.498463 & 0.511438 & 0.611441 & -0.484825 \\
+XGBoost & without\_asset\_features & 0.995009 & 0.993765 & 0.997353 & -0.002499 \\
+XGBoost & cibil\_and\_term\_only & 0.947476 & 0.960019 & 0.990447 & -0.036245 \\
+XGBoost & cibil\_score\_only & 0.947257 & 0.96437 & 0.970457 & -0.031893 \\
+\bottomrule
+\end{tabular}
+\end{table}

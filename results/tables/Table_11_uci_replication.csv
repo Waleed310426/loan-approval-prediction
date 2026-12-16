@@ -1,0 +1,10 @@
+model,applicable_to_uci,cv_f1_macro_mean,cv_f1_macro_std,holdout_accuracy,holdout_f1_macro,holdout_roc_auc
+Majority Baseline,True,0.35694,0.001643,0.557971,0.35814,0.5
+KNN,True,0.866915,0.01552,0.869565,0.863965,0.956781
+Logistic Regression,True,0.862618,0.045181,0.833333,0.826699,0.942304
+SVM,True,0.860289,0.041276,0.913043,0.912879,0.9538
+Random Forest,True,0.870438,0.043642,0.884058,0.88157,0.960826
+Score-only Decision Stump,False,,,,,
+Score + Term Tree,False,,,,,
+Shallow Decision Tree,True,0.858427,0.037508,0.884058,0.882852,0.949542
+XGBoost,True,0.870984,0.043341,0.891304,0.889629,0.963807

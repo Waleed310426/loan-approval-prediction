@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Hyperparameter Configurations Selected Strictly via 5-Fold CV on Training Set}
+\label{tab:model_configs}
+\begin{tabular}{llllllll}
+\toprule
+model & selection\_metric & best\_cv\_f1\_macro & std\_cv\_f1\_macro & best\_cv\_accuracy & best\_cv\_roc\_auc & selected\_features & best\_params\_json \\
+\midrule
+Majority Baseline & f1\_macro & 0.383574 & 0.0 & 0.622255 & 0.5 & all\_14\_raw\_and\_engineered & \{"classifier\_\_strategy": "most\_frequent"\} \\
+KNN & f1\_macro & 0.910905 & 0.00694 & 0.91713 & 0.975508 & all\_14\_raw\_and\_engineered & \{"classifier\_\_metric": "euclidean", "classifier\_\_n\_neighbors": 21, "classifier\_\_weights": "distance"\} \\
+Logistic Regression & f1\_macro & 0.910106 & 0.013897 & 0.915373 & 0.967365 & all\_14\_raw\_and\_engineered & \{"classifier\_\_C": 0.01, "classifier\_\_solver": "liblinear"\} \\
+SVM & f1\_macro & 0.947427 & 0.002146 & 0.950805 & 0.989702 & all\_14\_raw\_and\_engineered & \{"classifier\_\_C": 10.0, "classifier\_\_gamma": "scale", "classifier\_\_kernel": "rbf"\} \\
+Random Forest & f1\_macro & 0.997195 & 0.002066 & 0.997365 & 0.99994 & all\_14\_raw\_and\_engineered & \{"classifier\_\_max\_depth": 6, "classifier\_\_min\_samples\_leaf": 1, "classifier\_\_n\_estimators": 100\} \\
+Score-only Decision Stump & f1\_macro & 0.948149 & 0.008472 & 0.95022 & 0.958477 & cibil\_score & \{"classifier\_\_criterion": "gini", "classifier\_\_min\_samples\_leaf": 1\} \\
+Score + Term Tree & f1\_macro & 0.953477 & 0.009002 & 0.956662 & 0.987786 & cibil\_score,loan\_term & \{"classifier\_\_criterion": "entropy", "classifier\_\_max\_depth": 4, "classifier\_\_min\_samples\_leaf": 5\} \\
+Shallow Decision Tree & f1\_macro & 0.999688 & 0.000623 & 0.999707 & 0.999612 & all\_14\_raw\_and\_engineered & \{"classifier\_\_criterion": "gini", "classifier\_\_max\_depth": 4, "classifier\_\_min\_samples\_leaf": 1\} \\
+XGBoost & f1\_macro & 0.997198 & 0.001815 & 0.997365 & 0.999823 & all\_14\_raw\_and\_engineered & \{"classifier\_\_learning\_rate": 0.05, "classifier\_\_max\_depth": 5, "classifier\_\_n\_estimators": 200, "classifier\_\_reg\_lambda": 5.0\} \\
+\bottomrule
+\end{tabular}
+\end{table}

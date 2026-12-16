@@ -1,0 +1,10 @@
+model,tn,fp,fn,tp,total
+Majority Baseline,0,323,0,531,854
+KNN,277,46,21,510,854
+Logistic Regression,283,40,30,501,854
+SVM,303,20,14,517,854
+Random Forest,322,1,0,531,854
+Score-only Decision Stump,320,3,25,506,854
+Score + Term Tree,303,20,12,519,854
+Shallow Decision Tree,323,0,0,531,854
+XGBoost,321,2,1,530,854

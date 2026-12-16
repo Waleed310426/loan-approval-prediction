@@ -1,0 +1,9 @@
+model_a,model_b,n10_a_only_correct,n01_b_only_correct,p_raw,p_holm,significant_holm_0_05,acc_diff_a_minus_b
+Majority Baseline,Shallow Decision Tree,0,323,8.758026844882044e-72,3.152889664157535e-70,True,-0.37822
+KNN,Shallow Decision Tree,0,67,7.433292054365068e-16,1.932655934134917e-14,True,-0.078454
+Logistic Regression,Shallow Decision Tree,0,70,1.6231528688337448e-16,4.544828032734485e-15,True,-0.081967
+SVM,Shallow Decision Tree,0,34,1.5185595523520037e-08,3.188975059939208e-07,True,-0.039813
+Random Forest,Shallow Decision Tree,0,1,1.0,1.0,False,-0.001171
+Score-only Decision Stump,Shallow Decision Tree,0,28,3.351596306607733e-07,5.362554090572373e-06,True,-0.032787
+Score + Term Tree,Shallow Decision Tree,0,32,4.2513944082491124e-08,8.077649375673313e-07,True,-0.037471
+Shallow Decision Tree,XGBoost,3,0,0.25,1.0,False,0.003513

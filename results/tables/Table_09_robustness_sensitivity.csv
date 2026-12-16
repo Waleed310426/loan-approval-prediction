@@ -1,0 +1,25 @@
+experiment,model,condition,cv_f1_macro_mean,test_f1_macro,delta_test_f1
+SMOTE-NC,KNN,without_smote,0.910905,0.915236,0.0
+SMOTE-NC,KNN,with_smote_nc_inside_folds,0.888516,0.912857,-0.002379
+SMOTE-NC,Logistic Regression,without_smote,0.910106,0.912319,0.0
+SMOTE-NC,Logistic Regression,with_smote_nc_inside_folds,0.914335,0.921966,0.009647
+SMOTE-NC,SVM,without_smote,0.947427,0.95752,0.0
+SMOTE-NC,SVM,with_smote_nc_inside_folds,0.949489,0.963834,0.006315
+SMOTE-NC,Random Forest,without_smote,0.997195,0.998754,0.0
+SMOTE-NC,Random Forest,with_smote_nc_inside_folds,0.995634,0.998754,0.0
+SMOTE-NC,Shallow Decision Tree,without_smote,0.999688,1.0,0.0
+SMOTE-NC,Shallow Decision Tree,with_smote_nc_inside_folds,0.998756,1.0,0.0
+SMOTE-NC,XGBoost,without_smote,0.997198,0.996263,0.0
+SMOTE-NC,XGBoost,with_smote_nc_inside_folds,0.996885,1.0,0.003737
+Negative_Assets,KNN,preserve_raw_negative_values,0.910905,0.915236,0.0
+Negative_Assets,KNN,clip_negative_assets_to_0,0.910905,0.915236,0.0
+Negative_Assets,Logistic Regression,preserve_raw_negative_values,0.910106,0.912319,0.0
+Negative_Assets,Logistic Regression,clip_negative_assets_to_0,0.910106,0.912319,0.0
+Negative_Assets,SVM,preserve_raw_negative_values,0.947427,0.95752,0.0
+Negative_Assets,SVM,clip_negative_assets_to_0,0.947427,0.956298,-0.001222
+Negative_Assets,Random Forest,preserve_raw_negative_values,0.997195,0.998754,0.0
+Negative_Assets,Random Forest,clip_negative_assets_to_0,0.997195,0.998754,0.0
+Negative_Assets,Shallow Decision Tree,preserve_raw_negative_values,0.999688,1.0,0.0
+Negative_Assets,Shallow Decision Tree,clip_negative_assets_to_0,0.999065,1.0,0.0
+Negative_Assets,XGBoost,preserve_raw_negative_values,0.997198,0.996263,0.0
+Negative_Assets,XGBoost,clip_negative_assets_to_0,0.997196,0.995015,-0.001249

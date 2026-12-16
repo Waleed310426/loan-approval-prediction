@@ -1,0 +1,5 @@
+dataset,class,count
+Kaggle (N=4269),Approved,2656
+Kaggle (N=4269),Rejected,1613
+UCI (N=690),Approved (+),307
+UCI (N=690),Rejected (-),383

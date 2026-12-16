@@ -1,0 +1,10 @@
+model,group,metric,point_estimate,ci_lower_95,ci_upper_95,method,n_resamples,seed
+Majority Baseline,overall_test_set,f1_macro,0.383394,0.370206,0.395612,percentile_bootstrap,1000,42
+Logistic Regression,overall_test_set,f1_macro,0.912319,0.892411,0.93107,percentile_bootstrap,1000,42
+KNN,overall_test_set,f1_macro,0.915236,0.89386,0.933138,percentile_bootstrap,1000,42
+SVM,overall_test_set,f1_macro,0.95752,0.942547,0.970681,percentile_bootstrap,1000,42
+Score + Term Tree,overall_test_set,f1_macro,0.959968,0.945207,0.973682,percentile_bootstrap,1000,42
+Score-only Decision Stump,overall_test_set,f1_macro,0.96558,0.951474,0.977802,percentile_bootstrap,1000,42
+XGBoost,overall_test_set,f1_macro,0.996263,0.992216,1.0,percentile_bootstrap,1000,42
+Random Forest,overall_test_set,f1_macro,0.998754,0.996194,1.0,percentile_bootstrap,1000,42
+Shallow Decision Tree,overall_test_set,f1_macro,1.0,1.0,1.0,percentile_bootstrap,1000,42

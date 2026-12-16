@@ -1,0 +1,7 @@
+step,details
+1. Raw Verified Data,"1. Raw Verified Data |  | Kaggle (4,269 x 13) | UCI Official (690 x 16) | SHA-256 + Dictionary"
+2. Leak-Free Split,"2. Leak-Free Split |  | 80% Train (N=3,415) | 20% Test Held-Out (N=854) | Zero ID Overlap"
+3. Inside-Fold Pipeline,3. Inside-Fold Pipeline |  | Row-wise Feat. Eng. | Median/OHE/Scaler | SMOTE-NC (Train Folds Only)
+4. Tuning & Nested CV,4. Tuning & Nested CV |  | 9 Models (Macro F1) | 5-Fold CV GridSearch | 3x5 Outer / 3-Inner Nested CV
+5. Held-Out Evaluation (N=854),5. Held-Out Evaluation (N=854) |  | Confusion Matrices + ROC-AUC | McNemar + Holm + Bootstrap CIs | Subgroups + Cost + Tree Rules
+6. Robustness & External Check,6. Robustness & External Check |  | Permutation Importance + Ablation | Negative Assets Sensitivity (28 rows) | Independent UCI Replication (N=690)

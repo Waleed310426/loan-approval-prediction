@@ -1,0 +1,37 @@
+model,group_column,group_value,denominator_n,f1_macro,f1_macro_ci_lower_95,f1_macro_ci_upper_95,fit_time_sec_mean,predict_per_sample_ms,serialized_pipeline_kb
+Majority Baseline,education,Graduate,434,0.383523,0.364568,0.399723,0.023387,0.011754,2.94
+KNN,education,Graduate,434,0.905194,0.876777,0.931129,0.031589,0.409345,457.27
+Logistic Regression,education,Graduate,434,0.911356,0.883946,0.937002,0.038563,0.012523,3.88
+SVM,education,Graduate,434,0.970377,0.953155,0.985152,0.61128,0.058881,89.02
+Random Forest,education,Graduate,434,1.0,1.0,1.0,0.689945,0.02798,433.78
+Score-only Decision Stump,education,Graduate,434,0.961399,0.94315,0.978819,0.012479,0.00729,2.51
+Score + Term Tree,education,Graduate,434,0.955678,0.933909,0.97544,0.014007,0.007701,3.97
+Shallow Decision Tree,education,Graduate,434,1.0,1.0,1.0,0.030091,0.011674,4.48
+XGBoost,education,Graduate,434,1.0,1.0,1.0,0.436039,0.015225,231.69
+Majority Baseline,education,Not Graduate,420,0.38326,0.365559,0.400856,0.023387,0.011754,2.94
+KNN,education,Not Graduate,420,0.925564,0.899035,0.951232,0.031589,0.409345,457.27
+Logistic Regression,education,Not Graduate,420,0.913316,0.883322,0.940973,0.038563,0.012523,3.88
+SVM,education,Not Graduate,420,0.944336,0.92063,0.966723,0.61128,0.058881,89.02
+Random Forest,education,Not Graduate,420,0.997467,0.992187,1.0,0.689945,0.02798,433.78
+Score-only Decision Stump,education,Not Graduate,420,0.969922,0.951225,0.984995,0.012479,0.00729,2.51
+Score + Term Tree,education,Not Graduate,420,0.964399,0.944978,0.981984,0.014007,0.007701,3.97
+Shallow Decision Tree,education,Not Graduate,420,1.0,1.0,1.0,0.030091,0.011674,4.48
+XGBoost,education,Not Graduate,420,0.9924,0.982618,1.0,0.436039,0.015225,231.69
+Majority Baseline,self_employed,No,426,0.388809,0.370753,0.405858,0.023387,0.011754,2.94
+KNN,self_employed,No,426,0.925511,0.89565,0.949703,0.031589,0.409345,457.27
+Logistic Regression,self_employed,No,426,0.9128,0.884635,0.938447,0.038563,0.012523,3.88
+SVM,self_employed,No,426,0.953835,0.931255,0.973688,0.61128,0.058881,89.02
+Random Forest,self_employed,No,426,0.997461,0.990377,1.0,0.689945,0.02798,433.78
+Score-only Decision Stump,self_employed,No,426,0.969972,0.95189,0.986726,0.012479,0.00729,2.51
+Score + Term Tree,self_employed,No,426,0.956592,0.934673,0.976278,0.014007,0.007701,3.97
+Shallow Decision Tree,self_employed,No,426,1.0,1.0,1.0,0.030091,0.011674,4.48
+XGBoost,self_employed,No,426,0.994915,0.986673,1.0,0.436039,0.015225,231.69
+Majority Baseline,self_employed,Yes,428,0.377907,0.360215,0.394625,0.023387,0.011754,2.94
+KNN,self_employed,Yes,428,0.905177,0.876402,0.930802,0.031589,0.409345,457.27
+Logistic Regression,self_employed,Yes,428,0.911625,0.883154,0.937285,0.038563,0.012523,3.88
+SVM,self_employed,Yes,428,0.960887,0.943593,0.978269,0.61128,0.058881,89.02
+Random Forest,self_employed,Yes,428,1.0,1.0,1.0,0.689945,0.02798,433.78
+Score-only Decision Stump,self_employed,Yes,428,0.961263,0.941985,0.980403,0.012479,0.00729,2.51
+Score + Term Tree,self_employed,Yes,428,0.963137,0.944366,0.980232,0.014007,0.007701,3.97
+Shallow Decision Tree,self_employed,Yes,428,1.0,1.0,1.0,0.030091,0.011674,4.48
+XGBoost,self_employed,Yes,428,0.997553,0.992147,1.0,0.436039,0.015225,231.69

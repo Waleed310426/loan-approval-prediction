@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering
+\caption{SMOTE-NC and Negative-Assets Handling Sensitivity Analyses}
+\label{tab:robustness}
+\begin{tabular}{llllll}
+\toprule
+experiment & model & condition & cv\_f1\_macro\_mean & test\_f1\_macro & delta\_test\_f1 \\
+\midrule
+SMOTE-NC & KNN & without\_smote & 0.910905 & 0.915236 & 0.0 \\
+SMOTE-NC & KNN & with\_smote\_nc\_inside\_folds & 0.888516 & 0.912857 & -0.002379 \\
+SMOTE-NC & Logistic Regression & without\_smote & 0.910106 & 0.912319 & 0.0 \\
+SMOTE-NC & Logistic Regression & with\_smote\_nc\_inside\_folds & 0.914335 & 0.921966 & 0.009647 \\
+SMOTE-NC & SVM & without\_smote & 0.947427 & 0.95752 & 0.0 \\
+SMOTE-NC & SVM & with\_smote\_nc\_inside\_folds & 0.949489 & 0.963834 & 0.006315 \\
+SMOTE-NC & Random Forest & without\_smote & 0.997195 & 0.998754 & 0.0 \\
+SMOTE-NC & Random Forest & with\_smote\_nc\_inside\_folds & 0.995634 & 0.998754 & 0.0 \\
+SMOTE-NC & Shallow Decision Tree & without\_smote & 0.999688 & 1.0 & 0.0 \\
+SMOTE-NC & Shallow Decision Tree & with\_smote\_nc\_inside\_folds & 0.998756 & 1.0 & 0.0 \\
+SMOTE-NC & XGBoost & without\_smote & 0.997198 & 0.996263 & 0.0 \\
+SMOTE-NC & XGBoost & with\_smote\_nc\_inside\_folds & 0.996885 & 1.0 & 0.003737 \\
+Negative\_Assets & KNN & preserve\_raw\_negative\_values & 0.910905 & 0.915236 & 0.0 \\
+Negative\_Assets & KNN & clip\_negative\_assets\_to\_0 & 0.910905 & 0.915236 & 0.0 \\
+Negative\_Assets & Logistic Regression & preserve\_raw\_negative\_values & 0.910106 & 0.912319 & 0.0 \\
+Negative\_Assets & Logistic Regression & clip\_negative\_assets\_to\_0 & 0.910106 & 0.912319 & 0.0 \\
+Negative\_Assets & SVM & preserve\_raw\_negative\_values & 0.947427 & 0.95752 & 0.0 \\
+Negative\_Assets & SVM & clip\_negative\_assets\_to\_0 & 0.947427 & 0.956298 & -0.001222 \\
+Negative\_Assets & Random Forest & preserve\_raw\_negative\_values & 0.997195 & 0.998754 & 0.0 \\
+Negative\_Assets & Random Forest & clip\_negative\_assets\_to\_0 & 0.997195 & 0.998754 & 0.0 \\
+Negative\_Assets & Shallow Decision Tree & preserve\_raw\_negative\_values & 0.999688 & 1.0 & 0.0 \\
+Negative\_Assets & Shallow Decision Tree & clip\_negative\_assets\_to\_0 & 0.999065 & 1.0 & 0.0 \\
+Negative\_Assets & XGBoost & preserve\_raw\_negative\_values & 0.997198 & 0.996263 & 0.0 \\
+Negative\_Assets & XGBoost & clip\_negative\_assets\_to\_0 & 0.997196 & 0.995015 & -0.001249 \\
+\bottomrule
+\end{tabular}
+\end{table}

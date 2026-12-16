@@ -1,0 +1,3 @@
+Dataset,Rows,Raw_Cols,Positive_Class,Negative_Class,Missing_Entries,Notes
+Kaggle Loan Approval,4269,13,Approved (2656),Rejected (1613),0,28 negative residential_assets rows
+UCI Credit Approval,690,16,+ (307),- (383),67,37 cases with '?'; CC BY 4.0

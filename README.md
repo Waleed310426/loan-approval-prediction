@@ -118,16 +118,44 @@ The **Loan Approval Prediction System** leverages advanced **Machine Learning** 
 ### ⚙️ How to Run
 
 1. **Prerequisites:**
-   - Install **Python 3.x**.
+   - Install **Python 3.10.4** (or Python 3.10+).
    - Create and activate a virtual environment (`venv`).
-   - Install dependencies: `pip install -r requirements.txt` (if provided) or install `pandas`, `scikit-learn`, `flask`.
+   - Install exact pinned dependencies:
+     ```bash
+     pip install -r requirements.txt
+     ```
 2. **Run Desktop App:**
    - Execute the application:
      ```bash
      python desktop_app.py
      ```
-3. **API Integration:**
-   - Import `Loan_Approval_API.postman_collection.json` into Postman to test the prediction endpoints.
+3. **API Integration (FastAPI):**
+   - Import `Loan_Approval_API.postman_collection.json` into Postman to test the FastAPI prediction endpoints (`api/main.py`).
+
+### 🔬 Scientific Paper Reproducibility & Artifacts
+
+This repository includes a complete, **zero-leakage** scientific reproducibility pipeline (`src/`, `splits/`, `results/`, `tests/`) evaluating **9 models** on the primary Loan Approval dataset (`N = 4,269`; `3,415` train / `854` held-out test) alongside an independent replication on the official **UCI Credit Approval** dataset (`N = 690`).
+
+1. **Single-Command Reproduction:**
+   - Place the primary dataset at `data/raw/loan_approval_dataset.csv` (see `data/raw/dataset_sources.md` for official URLs & SHA-256 verification), then run:
+     ```bash
+     python run_all.py
+     ```
+   - To run automated zero-leakage, split-disjointness, and metric-consistency verification tests:
+     ```bash
+     pytest -v
+     ```
+2. **Key Reproducibility Artifacts:**
+   - `splits/`: Fixed `train_indices.csv`, `test_indices.csv`, `cv_fold_assignments.csv`, `nested_outer_folds.csv`, `nested_inner_folds.csv`, `uci_fold_assignments.csv`, and `random_seeds.json`.
+   - `results/raw/`: Raw `benchmark_results.csv`, `test_predictions.csv` (854 cases × 9 models), `prediction_probabilities.csv`, `nested_cv_results.csv`, `statistical_tests.csv` (McNemar + Holm), `confidence_intervals.csv` (1,000 bootstrap resamples), `permutation_importance.csv`, `ablation_results.csv`, `smote_results.csv`, `group_level_results.csv`, `computational_cost.csv`, `negative_assets_sensitivity.csv`, `decision_tree_rules.txt`, and `uci_benchmark_results.csv`.
+   - `results/figures/`: All 13 publication figures (`Fig_01`–`Fig_13`) in `PNG (300 DPI)`, `PDF`, `SVG`, and source `CSV` formats.
+   - `results/tables/`: All 11 scientific tables (`Table_01`–`Table_11`) in `CSV` and `LaTeX (.tex)`.
+   - `results/excel/`: Six structured Excel workbooks (`01_Data_Verification.xlsx` to `06_Paper_Tables.xlsx`) generated strictly from verified `CSV` outputs.
+   - Root audit logs: `requirements.txt`, `environment.yml`, `hardware_information.txt`, `execution_log.txt`, `experiment_manifest.json`, and `checksums.sha256`.
+3. **Data & Code Availability Statements:**
+   - **Data Availability:** The independent replication dataset is the official **UCI Credit Approval** dataset (`DOI: 10.24432/C5Q306`, licensed under `CC BY 4.0`, included in `data/raw/crx.data` and `data/raw/crx.names`). The primary Kaggle Loan Approval dataset (`4,269 × 13`) is available at [Kaggle](https://www.kaggle.com/datasets/architsharma01/loan-approval-prediction-dataset) and verified locally via SHA-256 (`data/raw/dataset_checksums.csv`); its raw CSV is excluded from public git redistribution pending explicit upstream license confirmation.
+   - **Code Availability:** All pipeline scripts (`src/s01_*.py`–`s17_*.py`, `run_all.py`) and validation tests (`tests/test_reproducibility.py`) are openly available in this repository.
+   - **AI Use Disclosure:** AI coding assistance was used to structure the modular zero-leakage pipeline, automated tests, and export scripts; all experimental configurations, data provenance checks, statistical analyses, and final outputs were executed locally and verified by the author.
 
 <br>
 
@@ -148,16 +176,43 @@ The **Loan Approval Prediction System** leverages advanced **Machine Learning** 
 ### ⚙️ كيفية التشغيل
 
 1. **المتطلبات الأساسية:**
-   - تثبيت **Python 3.x**.
+   - تثبيت **Python 3.10.4** (أو أحدث ضمن سلسلة 3.10).
    - تفعيل البيئة الافتراضية `venv`.
-   - تثبيت المكتبات اللازمة مثل `pandas` و `scikit-learn`.
+   - تثبيت المكتبات الدقيقة المثبتة عبر:
+     ```bash
+     pip install -r requirements.txt
+     ```
 2. **تشغيل واجهة المستخدم:**
    - نفذ الأمر التالي في موجه الأوامر:
      ```bash
      python desktop_app.py
      ```
-3. **تجربة الـ API:**
-   - استورد ملف `Loan_Approval_API.postman_collection.json` في برنامج Postman لاختبار نقاط الاتصال.
+3. **تجربة الـ API (FastAPI):**
+   - استورد ملف `Loan_Approval_API.postman_collection.json` في برنامج Postman لاختبار نقاط الاتصال (`api/main.py`).
+
+### 🔬 قابلية إعادة الإنتاج وملفات الورقة العلمية
+
+يتضمن المستودع مساراً بحثياً متكاملاً **خالياً من تسرب البيانات (Zero-Leakage)** في المجلدات (`src/`، `splits/`، `results/`، `tests/`) لتقييم **9 نماذج** على بيانات الموافقة على القروض (`4,269` سجل: `3,415` تدريب / `854` اختبار معزول)، إلى جانب تجربة تكرار مستقلة على بيانات **UCI Credit Approval** الرسمية (`690` سجل).
+
+1. **إعادة تشغيل جميع التجارب بأمر واحد:**
+   - بعد وضع ملف البيانات الأساسي في `data/raw/loan_approval_dataset.csv` (وفق التفاصيل والبصمات في `data/raw/dataset_sources.md`)، نفّذ:
+     ```bash
+     python run_all.py
+     ```
+   - ولتشغيل الاختبارات الآلية للتحقق من عدم تداخل العينات وتطابق النتائج:
+     ```bash
+     pytest -v
+     ```
+2. **محتويات الحزمة البحثية:**
+   - `splits/`: ملفات التقسيم الثابتة (`train_indices.csv`, `test_indices.csv`, `cv_fold_assignments.csv`, `nested_outer_folds.csv`, `nested_inner_folds.csv`, `uci_fold_assignments.csv`, `random_seeds.json`).
+   - `results/raw/`: جميع النتائج الرقمية الخام (مقارنة النماذج التسعة، تنبؤات الاختبار الـ 854، احتمالات التنبؤ، `Nested CV`، اختبارات `McNemar + Holm`، `Bootstrap CI`، أهمية الميزات، دراسة الحذف، `SMOTE-NC` داخل الطيات، تقييم المجموعات، التكلفة الحاسوبية، حساسية الأصول السالبة، قواعد الشجرة، ونتائج `UCI`).
+   - `results/figures/`: الـ 13 شكلاً العلمي للورقة بصيغ (`PNG 300 DPI` + `PDF` + `SVG` + `CSV`).
+   - `results/tables/`: الـ 11 جدولاً علمياً بصيغتي `CSV` و`LaTeX (.tex)`.
+   - `results/excel/`: مصنفات Excel الستة المولّدة آلياً من ملفات الـ `CSV` الحقيقية (`01_Data_Verification.xlsx` إلى `06_Paper_Tables.xlsx`).
+   - ملفات التوثيق والتدقيق في الجذر: `requirements.txt`، `environment.yml`، `hardware_information.txt`، `execution_log.txt`، `experiment_manifest.json`، و`checksums.sha256`.
+3. **إتاحة البيانات والكود والإفصاح العلمي:**
+   - **إتاحة البيانات:** بيانات التكرار المستقلة هي **UCI Credit Approval** (`DOI: 10.24432/C5Q306`، ترخيص `CC BY 4.0` ومرفقة في `data/raw/`). أما بيانات Kaggle الأساسية (`4,269 × 13`) فموثقة بالرابط وبصمة `SHA-256` في `data/raw/dataset_checksums.csv` مع استبعاد ملفها الخام من النشر العام لحين تأكيد الترخيص.
+   - **إفصاح استخدام الذكاء الاصطناعي:** تم الاستعانة بأدوات الذكاء الاصطناعي في هيكلة السكربتات المعيارية والاختبارات وتصدير الجداول والأشكال، مع تنفيذ كافة التجارب محلياً ومراجعة النتائج والمنهجية بشرياً من قِبل المؤلف.
 
 <br>
 
