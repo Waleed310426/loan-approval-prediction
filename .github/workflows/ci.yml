@@ -25,4 +25,4 @@ jobs:
 
       - name: Run automated reproducibility and zero-leakage tests
         run: |
-          pytest -v
+          python -m pytest -v
