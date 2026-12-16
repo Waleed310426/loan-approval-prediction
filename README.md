@@ -103,6 +103,9 @@ Compares ROC curves across all six classifiers, with Decision Tree, Random Fores
 <a id="english"></a>
 ## 🇬🇧 English Documentation
 
+> ### 🏆 Official Award & Recognition
+> The **Faculty of Computing and Information Technology at the University of Science and Technology** extends its sincere thanks and appreciation to developer **Waleed Mohsen Yahya Al-Ansi** for his active participation and for winning **1st Place 🥇** at the **4th Student Projects Exhibition (4 Artifact)** with his distinguished project **"Loan Approval Prediction System"**, in recognition of his efforts, creativity, and excellence in modeling, implementation, and project presentation.
+
 ### 📌 About the Project
 The **Loan Approval Prediction System** leverages advanced **Machine Learning** algorithms to evaluate applicant data and predict the likelihood of loan approval. This comprehensive project includes data analysis notebooks, trained ML models, an API for integration, and a graphical user interface (GUI) for easy interaction.
 
