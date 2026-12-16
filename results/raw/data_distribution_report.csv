@@ -1,0 +1,29 @@
+dataset,column,dtype,count,missing_count,missing_pct,negative_count,mean,std,min,median,max,unique_values,top_categories
+kaggle_loan_approval,no_of_dependents,int64,4269,0,0.0,0,2.498712,1.69591,0.0,3.0,5.0,6,
+kaggle_loan_approval,education,object,4269,0,0.0,0,,,,,,2,"{""Graduate"": 2144, ""Not Graduate"": 2125}"
+kaggle_loan_approval,self_employed,object,4269,0,0.0,0,,,,,,2,"{""Yes"": 2150, ""No"": 2119}"
+kaggle_loan_approval,income_annum,int64,4269,0,0.0,0,5059123.916608,2806839.831818,200000.0,5100000.0,9900000.0,98,
+kaggle_loan_approval,loan_amount,int64,4269,0,0.0,0,15133450.456781,9043362.984843,300000.0,14500000.0,39500000.0,378,
+kaggle_loan_approval,loan_term,int64,4269,0,0.0,0,10.900445,5.709187,2.0,10.0,20.0,10,
+kaggle_loan_approval,cibil_score,int64,4269,0,0.0,0,599.936051,172.430401,300.0,600.0,900.0,601,
+kaggle_loan_approval,residential_assets_value,int64,4269,0,0.0,28,7472616.537831,6503636.587664,-100000.0,5600000.0,29100000.0,278,
+kaggle_loan_approval,commercial_assets_value,int64,4269,0,0.0,0,4973155.305692,4388966.089638,0.0,3700000.0,19400000.0,188,
+kaggle_loan_approval,luxury_assets_value,int64,4269,0,0.0,0,15126305.926446,9103753.665256,300000.0,14600000.0,39200000.0,379,
+kaggle_loan_approval,bank_asset_value,int64,4269,0,0.0,0,4976692.433825,3250185.305696,0.0,4600000.0,14700000.0,146,
+kaggle_loan_approval,loan_status,object,4269,0,0.0,0,,,,,,2,"{""Approved"": 2656, ""Rejected"": 1613}"
+uci_credit_approval,A1,object,678,12,1.7391,0,,,,,,2,"{""b"": 468, ""a"": 210}"
+uci_credit_approval,A2,float64,678,12,1.7391,0,31.568171,11.957862,13.75,28.46,80.25,349,
+uci_credit_approval,A3,float64,690,0,0.0,0,4.758725,4.978163,0.0,2.75,28.0,215,
+uci_credit_approval,A4,object,684,6,0.8696,0,,,,,,3,"{""u"": 519, ""y"": 163, ""l"": 2}"
+uci_credit_approval,A5,object,684,6,0.8696,0,,,,,,3,"{""g"": 519, ""p"": 163, ""gg"": 2}"
+uci_credit_approval,A6,object,681,9,1.3043,0,,,,,,14,"{""c"": 137, ""q"": 78, ""w"": 64, ""i"": 59, ""aa"": 54, ""ff"": 53, ""k"": 51, ""cc"": 41, ""x"": 38, ""m"": 38, ""d"": 30, ""e"": 25, ""j"": 10, ""r"": 3}"
+uci_credit_approval,A7,object,681,9,1.3043,0,,,,,,9,"{""v"": 399, ""h"": 138, ""bb"": 59, ""ff"": 57, ""j"": 8, ""z"": 8, ""dd"": 6, ""n"": 4, ""o"": 2}"
+uci_credit_approval,A8,float64,690,0,0.0,0,2.223406,3.346513,0.0,1.0,28.5,132,
+uci_credit_approval,A9,object,690,0,0.0,0,,,,,,2,"{""t"": 361, ""f"": 329}"
+uci_credit_approval,A10,object,690,0,0.0,0,,,,,,2,"{""f"": 395, ""t"": 295}"
+uci_credit_approval,A11,int64,690,0,0.0,0,2.4,4.86294,0.0,0.0,67.0,23,
+uci_credit_approval,A12,object,690,0,0.0,0,,,,,,2,"{""f"": 374, ""t"": 316}"
+uci_credit_approval,A13,object,690,0,0.0,0,,,,,,3,"{""g"": 625, ""s"": 57, ""p"": 8}"
+uci_credit_approval,A14,float64,677,13,1.8841,0,184.014771,173.806768,0.0,160.0,2000.0,170,
+uci_credit_approval,A15,int64,690,0,0.0,0,1017.385507,5210.102598,0.0,5.0,100000.0,240,
+uci_credit_approval,A16,object,690,0,0.0,0,,,,,,2,"{""-"": 383, ""+"": 307}"

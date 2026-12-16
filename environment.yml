@@ -1,0 +1,9 @@
+name: loan-approval-reproducibility
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10.4
+  - pip
+  - pip:
+    - -r requirements.txt

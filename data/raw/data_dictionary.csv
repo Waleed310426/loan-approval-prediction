@@ -1,0 +1,30 @@
+dataset,column,role,dtype,variable_type,unit_or_domain,missing_marker,missing_count,description
+kaggle_loan_approval,loan_id,id,int64,identifier,integer ID,None,0,Unique applicant loan record identifier
+kaggle_loan_approval,no_of_dependents,raw_feature,int64,numeric_discrete,count,None,0,Number of dependents of the applicant
+kaggle_loan_approval,education,raw_feature,object,categorical_nominal,category,None,0,"Applicant education level (Graduate, Not Graduate)"
+kaggle_loan_approval,self_employed,raw_feature,object,categorical_binary,category,None,0,"Self-employment status (Yes, No)"
+kaggle_loan_approval,income_annum,raw_feature,int64,numeric_continuous,currency_units (dataset scale),None,0,Annual income of the applicant
+kaggle_loan_approval,loan_amount,raw_feature,int64,numeric_continuous,currency_units (dataset scale),None,0,Requested loan amount
+kaggle_loan_approval,loan_term,raw_feature,int64,numeric_discrete,years (dataset integer 2..20),None,0,Loan repayment duration
+kaggle_loan_approval,cibil_score,raw_feature,int64,numeric_discrete,score (300..900),None,0,Applicant credit score
+kaggle_loan_approval,residential_assets_value,raw_feature,int64,numeric_continuous,currency_units (dataset scale; contains 28 negative values >= -100000),None,0,Declared residential asset value
+kaggle_loan_approval,commercial_assets_value,raw_feature,int64,numeric_continuous,currency_units (dataset scale),None,0,Declared commercial asset value
+kaggle_loan_approval,luxury_assets_value,raw_feature,int64,numeric_continuous,currency_units (dataset scale),None,0,Declared luxury asset value
+kaggle_loan_approval,bank_asset_value,raw_feature,int64,numeric_continuous,currency_units (dataset scale),None,0,Declared bank asset value
+kaggle_loan_approval,loan_status,target,object,target_binary,Approved / Rejected,None,0,Original loan decision label
+uci_credit_approval,A1,raw_feature,object,categorical,"b, a",?,12,Anonymized categorical attribute A1 (no real-world unit disclosed)
+uci_credit_approval,A2,raw_feature,float64,numeric_continuous,continuous (anonymized),?,12,Anonymized continuous attribute A2 (no unit disclosed)
+uci_credit_approval,A3,raw_feature,float64,numeric_continuous,continuous (anonymized),?,0,Anonymized continuous attribute A3 (no unit disclosed)
+uci_credit_approval,A4,raw_feature,object,categorical,"u, y, l, t",?,6,Anonymized categorical attribute A4 (no real-world unit disclosed)
+uci_credit_approval,A5,raw_feature,object,categorical,"g, p, gg",?,6,Anonymized categorical attribute A5 (no real-world unit disclosed)
+uci_credit_approval,A6,raw_feature,object,categorical,"c, d, cc, i, j, k, m, r, q, w, x, e, aa, ff",?,9,Anonymized categorical attribute A6 (no real-world unit disclosed)
+uci_credit_approval,A7,raw_feature,object,categorical,"v, h, bb, j, n, z, dd, ff, o",?,9,Anonymized categorical attribute A7 (no real-world unit disclosed)
+uci_credit_approval,A8,raw_feature,float64,numeric_continuous,continuous (anonymized),?,0,Anonymized continuous attribute A8 (no unit disclosed)
+uci_credit_approval,A9,raw_feature,object,categorical,"t, f",?,0,Anonymized categorical attribute A9 (no real-world unit disclosed)
+uci_credit_approval,A10,raw_feature,object,categorical,"t, f",?,0,Anonymized categorical attribute A10 (no real-world unit disclosed)
+uci_credit_approval,A11,raw_feature,int64,numeric_continuous,continuous (anonymized),?,0,Anonymized continuous attribute A11 (no unit disclosed)
+uci_credit_approval,A12,raw_feature,object,categorical,"t, f",?,0,Anonymized categorical attribute A12 (no real-world unit disclosed)
+uci_credit_approval,A13,raw_feature,object,categorical,"g, p, s",?,0,Anonymized categorical attribute A13 (no real-world unit disclosed)
+uci_credit_approval,A14,raw_feature,float64,numeric_continuous,continuous (anonymized),?,13,Anonymized continuous attribute A14 (no unit disclosed)
+uci_credit_approval,A15,raw_feature,int64,numeric_continuous,continuous (anonymized),?,0,Anonymized continuous attribute A15 (no unit disclosed)
+uci_credit_approval,A16,target,object,target_binary,+ (Approved=1) / - (Rejected=0),?,0,Credit card application decision class

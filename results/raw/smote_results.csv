@@ -1,0 +1,13 @@
+model,resampling,smote_seed,cv_f1_macro_mean,cv_f1_macro_std,test_accuracy,test_precision_macro,test_recall_macro,test_f1_macro,test_roc_auc,delta_cv_f1_vs_no_smote,delta_test_f1_vs_no_smote
+KNN,without_smote,,0.910905,0.007759,0.921546,0.923398,0.909019,0.915236,0.980608,0.0,0.0
+KNN,with_smote_nc_inside_folds,42.0,0.888516,0.01871,0.915691,0.907012,0.926746,0.912857,0.976946,-0.022389,-0.002379
+Logistic Regression,without_smote,,0.910106,0.015537,0.918033,0.915108,0.909832,0.912319,0.973495,0.0,0.0
+Logistic Regression,with_smote_nc_inside_folds,42.0,0.914335,0.013574,0.925059,0.916178,0.931854,0.921966,0.973833,0.004229,0.009647
+SVM,without_smote,,0.947427,0.0024,0.960187,0.959296,0.955858,0.95752,0.994027,0.0,0.0
+SVM,with_smote_nc_inside_folds,42.0,0.949489,0.003231,0.966042,0.964706,0.962991,0.963834,0.994295,0.002062,0.006315
+Random Forest,without_smote,,0.997195,0.00231,0.998829,0.99906,0.998452,0.998754,1.0,0.0,0.0
+Random Forest,with_smote_nc_inside_folds,42.0,0.995634,0.003376,0.998829,0.99906,0.998452,0.998754,0.999936,-0.00156,0.0
+Shallow Decision Tree,without_smote,,0.999688,0.000697,1.0,1.0,1.0,1.0,1.0,0.0,0.0
+Shallow Decision Tree,with_smote_nc_inside_folds,42.0,0.998756,0.002026,1.0,1.0,1.0,1.0,1.0,-0.000932,0.0
+XGBoost,without_smote,,0.997198,0.002029,0.996487,0.996568,0.995962,0.996263,0.999959,0.0,0.0
+XGBoost,with_smote_nc_inside_folds,42.0,0.996885,0.001557,1.0,1.0,1.0,1.0,1.0,-0.000313,0.003737

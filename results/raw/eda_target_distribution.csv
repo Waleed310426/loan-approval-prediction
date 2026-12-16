@@ -1,0 +1,5 @@
+scope,loan_status,count,percentage,total_n
+full_dataset_overview,Approved,2656,62.216,4269
+full_dataset_overview,Rejected,1613,37.784,4269
+train_split_only,Approved,2125,62.2255,3415
+train_split_only,Rejected,1290,37.7745,3415

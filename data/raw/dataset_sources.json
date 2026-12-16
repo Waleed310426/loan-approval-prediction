@@ -1,0 +1,25 @@
+{
+  "kaggle_loan_approval": {
+    "title": "Loan Approval Prediction Dataset",
+    "url": "https://www.kaggle.com/datasets/architsharma01/loan-approval-prediction-dataset",
+    "local_file": "data\\raw\\loan_approval_dataset.csv",
+    "rows": 4269,
+    "raw_columns": 13,
+    "license_status": "Pending author/Kaggle page license verification prior to redistributing raw CSV publicly; raw Kaggle CSV kept out of public git package.",
+    "nature": "Tabular loan application dataset (likely synthetic/benchmark); exact origin noted as non-clinical/non-real-bank unless confirmed.",
+    "verified_timestamp_utc": "2026-12-16T14:24:33.082305+00:00"
+  },
+  "uci_credit_approval": {
+    "title": "Credit Approval (UCI ML Repository Dataset #27)",
+    "url": "https://archive.ics.uci.edu/dataset/27/credit+approval",
+    "data_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/credit-screening/crx.data",
+    "names_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/credit-screening/crx.names",
+    "doi": "10.24432/C5Q306",
+    "license": "CC BY 4.0",
+    "local_file": "data\\raw\\crx.data",
+    "rows": 690,
+    "raw_columns": 16,
+    "nature": "Real credit card screening applications anonymized into A1..A15 symbols by Quinlan (1987/1992).",
+    "verified_timestamp_utc": "2026-12-16T14:24:33.082305+00:00"
+  }
+}

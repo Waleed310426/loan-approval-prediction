@@ -1,0 +1,72 @@
+Decision Tree Rules (Extracted from Full Training Set N=3415; Original Feature Units)
+Note: Classes are 0 = Rejected, 1 = Approved.
+================================================================================
+
+### Model: Score-only Decision Stump
+Best Params: {"classifier__criterion": "gini", "classifier__min_samples_leaf": 1}
+Depth: 1 | Leaves: 2
+|--- cibil_score <= 549.5000
+|   |--- class: 0
+|--- cibil_score >  549.5000
+|   |--- class: 1
+
+--------------------------------------------------------------------------------
+
+### Model: Score + Term Tree
+Best Params: {"classifier__criterion": "entropy", "classifier__max_depth": 4, "classifier__min_samples_leaf": 5}
+Depth: 4 | Leaves: 11
+|--- cibil_score <= 549.5000
+|   |--- loan_term <= 5.0000
+|   |   |--- cibil_score <= 316.5000
+|   |   |   |--- cibil_score <= 306.5000
+|   |   |   |   |--- class: 1
+|   |   |   |--- cibil_score >  306.5000
+|   |   |   |   |--- class: 1
+|   |   |--- cibil_score >  316.5000
+|   |   |   |--- loan_term <= 3.0000
+|   |   |   |   |--- class: 0
+|   |   |   |--- loan_term >  3.0000
+|   |   |   |   |--- class: 1
+|   |--- loan_term >  5.0000
+|   |   |--- class: 0
+|--- cibil_score >  549.5000
+|   |--- cibil_score <= 682.5000
+|   |   |--- cibil_score <= 584.5000
+|   |   |   |--- cibil_score <= 583.5000
+|   |   |   |   |--- class: 1
+|   |   |   |--- cibil_score >  583.5000
+|   |   |   |   |--- class: 1
+|   |   |--- cibil_score >  584.5000
+|   |   |   |--- class: 1
+|   |--- cibil_score >  682.5000
+|   |   |--- cibil_score <= 683.5000
+|   |   |   |--- class: 1
+|   |   |--- cibil_score >  683.5000
+|   |   |   |--- loan_term <= 3.0000
+|   |   |   |   |--- class: 1
+|   |   |   |--- loan_term >  3.0000
+|   |   |   |   |--- class: 1
+
+--------------------------------------------------------------------------------
+
+### Model: Shallow Decision Tree
+Best Params: {"classifier__criterion": "gini", "classifier__max_depth": 4, "classifier__min_samples_leaf": 1}
+Depth: 4 | Leaves: 6
+|--- cibil_score <= 549.5000
+|   |--- loan_term <= 5.0000
+|   |   |--- loan_to_income <= 2.9941
+|   |   |   |--- class: 0
+|   |   |--- loan_to_income >  2.9941
+|   |   |   |--- asset_coverage <= 0.9757
+|   |   |   |   |--- class: 0
+|   |   |   |--- asset_coverage >  0.9757
+|   |   |   |   |--- class: 1
+|   |--- loan_term >  5.0000
+|   |   |--- class: 0
+|--- cibil_score >  549.5000
+|   |--- asset_coverage <= 0.9896
+|   |   |--- class: 0
+|   |--- asset_coverage >  0.9896
+|   |   |--- class: 1
+
+--------------------------------------------------------------------------------

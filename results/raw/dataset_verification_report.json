@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "check_id": "KAGGLE_SHAPE",
+      "dataset": "kaggle_loan_approval",
+      "expected": "4269 x 13 raw",
+      "observed": "4269 x 13",
+      "status": "PASS"
+    },
+    {
+      "check_id": "KAGGLE_TARGET_BALANCE",
+      "dataset": "kaggle_loan_approval",
+      "expected": "Approved=2656, Rejected=1613",
+      "observed": "{\"Approved\": 2656, \"Rejected\": 1613}",
+      "status": "PASS"
+    },
+    {
+      "check_id": "KAGGLE_NEGATIVE_ASSETS",
+      "dataset": "kaggle_loan_approval",
+      "expected": "Flag negative residential_assets_value for Stage 5 sensitivity",
+      "observed": "count=28, min=-100000",
+      "status": "WARN_FLAGGED_FOR_SENSITIVITY"
+    },
+    {
+      "check_id": "UCI_SHAPE_OFFICIAL",
+      "dataset": "uci_credit_approval",
+      "expected": "690 x 16 raw",
+      "observed": "690 x 16",
+      "status": "PASS"
+    },
+    {
+      "check_id": "UCI_CLASS_BALANCE",
+      "dataset": "uci_credit_approval",
+      "expected": "+=307, -=383",
+      "observed": "{\"-\": 383, \"+\": 307}",
+      "status": "PASS"
+    },
+    {
+      "check_id": "UCI_MISSING_SPEC",
+      "dataset": "uci_credit_approval",
+      "expected": "37 cases, 67 missing entries matching crx.names",
+      "observed": "cases=37, entries=67",
+      "status": "PASS"
+    }
+  ],
+  "checksums": [
+    {
+      "artifact": "kaggle_raw",
+      "relative_path": "data/raw/loan_approval_dataset.csv",
+      "size_bytes": 384337,
+      "sha256": "4b5cd093d178378f4cfa8c107adb6e599b88be9d8a3b51f3b99c0d5914154e54"
+    },
+    {
+      "artifact": "uci_raw_data",
+      "relative_path": "data/raw/crx.data",
+      "size_bytes": 32218,
+      "sha256": "fff49bc186cbddb3ace7371d40d9fbbb3af4f126019c13ff3f562249b1454f4d"
+    },
+    {
+      "artifact": "uci_raw_names",
+      "relative_path": "data/raw/crx.names",
+      "size_bytes": 1486,
+      "sha256": "28994db02d40dbbd5b68105cad9b3b7a47e22dbbfc7890be83a962b410ce216a"
+    },
+    {
+      "artifact": "kaggle_cleaned",
+      "relative_path": "data/cleaned/kaggle_cleaned.csv",
+      "size_bytes": 380058,
+      "sha256": "7713d0d2ff8c824cb60e36ae0b05e267fafd5a3e1fb3c8fcb9dcb5fc2b1e57c9"
+    },
+    {
+      "artifact": "uci_cleaned",
+      "relative_path": "data/cleaned/uci_cleaned.csv",
+      "size_bytes": 36904,
+      "sha256": "a8d753c245a804a84f635cb2ec3c2e632991fd3e38ca33e49feaa4208e14249c"
+    }
+  ]
+}

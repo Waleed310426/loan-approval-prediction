@@ -1,0 +1,13 @@
+model,handling_rule,n_negative_test_rows,cv_f1_macro_mean,test_accuracy,test_f1_macro,test_roc_auc,delta_cv_f1_vs_raw,delta_test_f1_vs_raw,test_predictions_changed_total,test_predictions_changed_in_negative_rows
+KNN,preserve_raw_negative_values,9,0.910905,0.921546,0.915236,0.980608,0.0,0.0,0,0
+KNN,clip_negative_assets_to_0,9,0.910905,0.921546,0.915236,0.980526,0.0,0.0,0,0
+Logistic Regression,preserve_raw_negative_values,9,0.910106,0.918033,0.912319,0.973495,0.0,0.0,0,0
+Logistic Regression,clip_negative_assets_to_0,9,0.910106,0.918033,0.912319,0.973501,0.0,0.0,0,0
+SVM,preserve_raw_negative_values,9,0.947427,0.960187,0.95752,0.994027,0.0,0.0,0,0
+SVM,clip_negative_assets_to_0,9,0.947427,0.959016,0.956298,0.994044,0.0,-0.001222,1,0
+Random Forest,preserve_raw_negative_values,9,0.997195,0.998829,0.998754,1.0,0.0,0.0,0,0
+Random Forest,clip_negative_assets_to_0,9,0.997195,0.998829,0.998754,1.0,0.0,0.0,2,1
+Shallow Decision Tree,preserve_raw_negative_values,9,0.999688,1.0,1.0,1.0,0.0,0.0,0,0
+Shallow Decision Tree,clip_negative_assets_to_0,9,0.999065,1.0,1.0,1.0,-0.000623,0.0,0,0
+XGBoost,preserve_raw_negative_values,9,0.997198,0.996487,0.996263,0.999959,0.0,0.0,0,0
+XGBoost,clip_negative_assets_to_0,9,0.997196,0.995316,0.995015,0.999965,-2e-06,-0.001249,1,1

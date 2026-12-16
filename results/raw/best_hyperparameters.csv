@@ -1,0 +1,10 @@
+model,selection_metric,best_cv_f1_macro,std_cv_f1_macro,best_cv_accuracy,best_cv_roc_auc,selected_features,best_params_json
+Majority Baseline,f1_macro,0.383574,0.0,0.622255,0.5,all_14_raw_and_engineered,"{""classifier__strategy"": ""most_frequent""}"
+KNN,f1_macro,0.910905,0.00694,0.91713,0.975508,all_14_raw_and_engineered,"{""classifier__metric"": ""euclidean"", ""classifier__n_neighbors"": 21, ""classifier__weights"": ""distance""}"
+Logistic Regression,f1_macro,0.910106,0.013897,0.915373,0.967365,all_14_raw_and_engineered,"{""classifier__C"": 0.01, ""classifier__solver"": ""liblinear""}"
+SVM,f1_macro,0.947427,0.002146,0.950805,0.989702,all_14_raw_and_engineered,"{""classifier__C"": 10.0, ""classifier__gamma"": ""scale"", ""classifier__kernel"": ""rbf""}"
+Random Forest,f1_macro,0.997195,0.002066,0.997365,0.99994,all_14_raw_and_engineered,"{""classifier__max_depth"": 6, ""classifier__min_samples_leaf"": 1, ""classifier__n_estimators"": 100}"
+Score-only Decision Stump,f1_macro,0.948149,0.008472,0.95022,0.958477,cibil_score,"{""classifier__criterion"": ""gini"", ""classifier__min_samples_leaf"": 1}"
+Score + Term Tree,f1_macro,0.953477,0.009002,0.956662,0.987786,"cibil_score,loan_term","{""classifier__criterion"": ""entropy"", ""classifier__max_depth"": 4, ""classifier__min_samples_leaf"": 5}"
+Shallow Decision Tree,f1_macro,0.999688,0.000623,0.999707,0.999612,all_14_raw_and_engineered,"{""classifier__criterion"": ""gini"", ""classifier__max_depth"": 4, ""classifier__min_samples_leaf"": 1}"
+XGBoost,f1_macro,0.997198,0.001815,0.997365,0.999823,all_14_raw_and_engineered,"{""classifier__learning_rate"": 0.05, ""classifier__max_depth"": 5, ""classifier__n_estimators"": 200, ""classifier__reg_lambda"": 5.0}"

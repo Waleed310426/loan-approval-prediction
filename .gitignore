@@ -1,7 +1,8 @@
-﻿# Dependencies
+# Dependencies
 node_modules/
 vendor/
 __pycache__/
+.pytest_cache/
 *.pyc
 env/
 venv/
@@ -26,6 +27,22 @@ obj/
 *.rar
 *.exe
 *.dll
+
+# Allow reproducible research artifacts & verification CSVs
+!splits/*.csv
+!data/cleaned/uci_cleaned.csv
+!data/raw/metadata*.csv
+!data/raw/data_dictionary.csv
+!data/raw/dataset_checksums.csv
+!results/raw/*.csv
+!results/tables/*.csv
+!results/figures/*.csv
+
+# Keep unverified-license Kaggle raw/cleaned CSVs and local personal notes out of public git package
+data/loan_approval_dataset.csv
+data/raw/loan_approval_dataset.csv
+data/cleaned/kaggle_cleaned.csv
+Project_7_Stages_Report.html
 
 # OS
 .DS_Store

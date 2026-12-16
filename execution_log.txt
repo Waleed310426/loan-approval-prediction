@@ -1,0 +1,33 @@
+Run ID: ab83ba5c
+Started UTC: 2026-12-16T15:09:30.705847+00:00
+Git Commit: afa708db336e5aa88d561089ec9dce9ab1170339
+Python: 3.10.4 (tags/v3.10.4:9d38120, Mar 23 2022, 23:13:41) [MSC v.1929 64 bit (AMD64)]
+------------------------------------------------------------------------
+[INFO] --finalize-only mode: verifying existing artifacts and running pytest.
+============================= test session starts =============================
+platform win32 -- Python 3.10.4, pytest-9.2.0, pluggy-1.7.0 -- <PROJECT_ROOT>\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <PROJECT_ROOT>
+plugins: anyio-4.13.0
+collecting ... collected 5 items
+
+tests/test_reproducibility.py::test_zero_leakage_splits_and_ids PASSED   [ 20%]
+tests/test_reproducibility.py::test_uci_cleaned_and_splits PASSED        [ 40%]
+tests/test_reproducibility.py::test_benchmark_metrics_match_raw_predictions PASSED [ 60%]
+tests/test_reproducibility.py::test_uci_and_robustness_outputs_present PASSED [ 80%]
+tests/test_reproducibility.py::test_publication_figures_tables_and_excel_exist PASSED [100%]
+
+============================== warnings summary ===============================
+venv\lib\site-packages\anyio\pytest_plugin.py:14
+  <PROJECT_ROOT>\venv\lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 5 passed, 1 warning in 1.66s =========================
+[PASS] 18_automated_pytest_suite (2.40s)
+------------------------------------------------------------------------
+Completed UTC: 2026-12-16T15:09:33.199819+00:00
+Total Runtime: 2.49s | Status: SUCCESS

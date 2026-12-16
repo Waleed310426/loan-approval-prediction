@@ -1,0 +1,37 @@
+model_a,model_b,n_test,n11_both_correct,n10_a_only_correct,n01_b_only_correct,n00_both_wrong,discordant_total,test_variant,statistic,p_raw,acc_a,acc_b,acc_diff_a_minus_b,p_holm,significant_holm_0_05,comparison_family
+Majority Baseline,KNN,854,510,21,277,46,298,chi2_continuity_corrected,218.204698,2.228393478730072e-49,0.62178,0.921546,-0.299766,6.685180436190216e-48,True,all_36_model_pairs_held_out_test
+Majority Baseline,Logistic Regression,854,501,30,283,40,313,chi2_continuity_corrected,202.888179,4.89315093475777e-46,0.62178,0.918033,-0.296253,1.4190137710797532e-44,True,all_36_model_pairs_held_out_test
+Majority Baseline,SVM,854,517,14,303,20,317,chi2_continuity_corrected,261.652997,7.485255172909444e-59,0.62178,0.960187,-0.338407,2.395281655331022e-57,True,all_36_model_pairs_held_out_test
+Majority Baseline,Random Forest,854,531,0,322,1,322,chi2_continuity_corrected,320.003106,1.4461880739748244e-71,0.62178,0.998829,-0.377049,5.0616582589118854e-70,True,all_36_model_pairs_held_out_test
+Majority Baseline,Score-only Decision Stump,854,506,25,320,3,345,chi2_continuity_corrected,250.53913,1.9810930775074736e-56,0.62178,0.967213,-0.345433,6.141388540273168e-55,True,all_36_model_pairs_held_out_test
+Majority Baseline,Score + Term Tree,854,519,12,303,20,315,chi2_continuity_corrected,266.984127,5.154886149408254e-60,0.62178,0.962529,-0.340749,1.701112429304724e-58,True,all_36_model_pairs_held_out_test
+Majority Baseline,Shallow Decision Tree,854,531,0,323,0,323,chi2_continuity_corrected,321.003096,8.758026844882043e-72,0.62178,1.0,-0.37822,3.152889664157535e-70,True,all_36_model_pairs_held_out_test
+Majority Baseline,XGBoost,854,530,1,321,2,322,chi2_continuity_corrected,316.02795,1.0619799509167949e-70,0.62178,0.996487,-0.374707,3.6107318331171027e-69,True,all_36_model_pairs_held_out_test
+KNN,Logistic Regression,854,755,32,29,38,61,chi2_continuity_corrected,0.065574,0.7978938831986565,0.921546,0.918033,0.003513,1.0,False,all_36_model_pairs_held_out_test
+KNN,SVM,854,778,9,42,25,51,chi2_continuity_corrected,20.078431,7.433023346273727e-06,0.921546,0.960187,-0.038642,8.919628015528472e-05,True,all_36_model_pairs_held_out_test
+KNN,Random Forest,854,787,0,66,1,66,chi2_continuity_corrected,64.015152,1.2346601367334934e-15,0.921546,0.998829,-0.077283,3.0866503418337334e-14,True,all_36_model_pairs_held_out_test
+KNN,Score-only Decision Stump,854,769,18,57,10,75,chi2_continuity_corrected,19.253333,1.1447034215390387e-05,0.921546,0.967213,-0.045667,0.00011447034215390388,True,all_36_model_pairs_held_out_test
+KNN,Score + Term Tree,854,763,24,59,8,83,chi2_continuity_corrected,13.927711,0.00018997693759032231,0.921546,0.962529,-0.040984,0.0015198155007225785,True,all_36_model_pairs_held_out_test
+KNN,Shallow Decision Tree,854,787,0,67,0,67,chi2_continuity_corrected,65.014925,7.433292054365067e-16,0.921546,1.0,-0.078454,1.9326559341349172e-14,True,all_36_model_pairs_held_out_test
+KNN,XGBoost,854,786,1,65,2,66,chi2_continuity_corrected,60.136364,8.850796478336709e-15,0.921546,0.996487,-0.074941,2.035683190017443e-13,True,all_36_model_pairs_held_out_test
+Logistic Regression,SVM,854,773,11,47,23,58,chi2_continuity_corrected,21.12069,4.312468453366182e-06,0.918033,0.960187,-0.042155,5.606208989376037e-05,True,all_36_model_pairs_held_out_test
+Logistic Regression,Random Forest,854,784,0,69,1,69,chi2_continuity_corrected,67.014493,2.6951846369655923e-16,0.918033,0.998829,-0.080796,7.276998519807099e-15,True,all_36_model_pairs_held_out_test
+Logistic Regression,Score-only Decision Stump,854,779,5,47,23,52,chi2_continuity_corrected,32.326923,1.3029544616583645e-08,0.918033,0.967213,-0.04918,2.866499815648402e-07,True,all_36_model_pairs_held_out_test
+Logistic Regression,Score + Term Tree,854,764,20,58,12,78,chi2_continuity_corrected,17.551282,2.7966216001561092e-05,0.918033,0.962529,-0.044496,0.00025169594401404984,True,all_36_model_pairs_held_out_test
+Logistic Regression,Shallow Decision Tree,854,784,0,70,0,70,chi2_continuity_corrected,68.014286,1.6231528688337448e-16,0.918033,1.0,-0.081967,4.544828032734485e-15,True,all_36_model_pairs_held_out_test
+Logistic Regression,XGBoost,854,783,1,68,2,69,chi2_continuity_corrected,63.130435,1.934616403947552e-15,0.918033,0.996487,-0.078454,4.643079369474125e-14,True,all_36_model_pairs_held_out_test
+SVM,Random Forest,854,820,0,33,1,33,chi2_continuity_corrected,31.030303,2.5403120142884262e-08,0.960187,0.998829,-0.038642,5.080624028576853e-07,True,all_36_model_pairs_held_out_test
+SVM,Score-only Decision Stump,854,797,23,29,5,52,chi2_continuity_corrected,0.480769,0.48807409316524786,0.960187,0.967213,-0.007026,1.0,False,all_36_model_pairs_held_out_test
+SVM,Score + Term Tree,854,791,29,31,3,60,chi2_continuity_corrected,0.016667,0.897278961260083,0.960187,0.962529,-0.002342,1.0,False,all_36_model_pairs_held_out_test
+SVM,Shallow Decision Tree,854,820,0,34,0,34,chi2_continuity_corrected,32.029412,1.5185595523520037e-08,0.960187,1.0,-0.039813,3.188975059939208e-07,True,all_36_model_pairs_held_out_test
+SVM,XGBoost,854,820,0,31,3,31,chi2_continuity_corrected,29.032258,7.118304164714049e-08,0.960187,0.996487,-0.0363,1.281294749648529e-06,True,all_36_model_pairs_held_out_test
+Random Forest,Score-only Decision Stump,854,826,27,0,1,27,chi2_continuity_corrected,25.037037,5.623957756679237e-07,0.998829,0.967213,0.031616,7.873540859350932e-06,True,all_36_model_pairs_held_out_test
+Random Forest,Score + Term Tree,854,822,31,0,1,31,chi2_continuity_corrected,29.032258,7.118304164714049e-08,0.998829,0.962529,0.0363,1.281294749648529e-06,True,all_36_model_pairs_held_out_test
+Random Forest,Shallow Decision Tree,854,853,0,1,0,1,exact_binomial,0.0,1.0,0.998829,1.0,-0.001171,1.0,False,all_36_model_pairs_held_out_test
+Random Forest,XGBoost,854,851,2,0,1,2,exact_binomial,0.0,0.5,0.998829,0.996487,0.002342,1.0,False,all_36_model_pairs_held_out_test
+Score-only Decision Stump,Score + Term Tree,854,809,17,13,15,30,chi2_continuity_corrected,0.3,0.583882420770365,0.967213,0.962529,0.004684,1.0,False,all_36_model_pairs_held_out_test
+Score-only Decision Stump,Shallow Decision Tree,854,826,0,28,0,28,chi2_continuity_corrected,26.035714,3.351596306607733e-07,0.967213,1.0,-0.032787,5.362554090572373e-06,True,all_36_model_pairs_held_out_test
+Score-only Decision Stump,XGBoost,854,824,2,27,1,29,chi2_continuity_corrected,19.862069,8.323556199256734e-06,0.967213,0.996487,-0.029274,9.155911819182408e-05,True,all_36_model_pairs_held_out_test
+Score + Term Tree,Shallow Decision Tree,854,822,0,32,0,32,chi2_continuity_corrected,30.03125,4.2513944082491124e-08,0.962529,1.0,-0.037471,8.077649375673313e-07,True,all_36_model_pairs_held_out_test
+Score + Term Tree,XGBoost,854,821,1,30,2,31,chi2_continuity_corrected,25.290323,4.931769268078334e-07,0.962529,0.996487,-0.033958,7.397653902117501e-06,True,all_36_model_pairs_held_out_test
+Shallow Decision Tree,XGBoost,854,851,3,0,0,3,exact_binomial,0.0,0.25,1.0,0.996487,0.003513,1.0,False,all_36_model_pairs_held_out_test

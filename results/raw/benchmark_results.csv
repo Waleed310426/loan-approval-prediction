@@ -1,0 +1,10 @@
+model,n_test,accuracy,precision_macro,recall_macro,f1_macro,roc_auc,precision_approved_pos,recall_approved_pos,f1_approved_pos,score_type
+Majority Baseline,854,0.62178,0.31089,0.5,0.383394,0.5,0.62178,1.0,0.766787,predict_proba
+KNN,854,0.921546,0.923398,0.909019,0.915236,0.980608,0.917266,0.960452,0.938362,predict_proba
+Logistic Regression,854,0.918033,0.915108,0.909832,0.912319,0.973495,0.926063,0.943503,0.934701,predict_proba
+SVM,854,0.960187,0.959296,0.955858,0.95752,0.994027,0.962756,0.973635,0.968165,predict_proba
+Random Forest,854,0.998829,0.99906,0.998452,0.998754,1.0,0.99812,1.0,0.999059,predict_proba
+Score-only Decision Stump,854,0.967213,0.960821,0.971816,0.96558,0.971816,0.994106,0.952919,0.973077,predict_proba
+Score + Term Tree,854,0.962529,0.9624,0.957741,0.959968,0.99059,0.962894,0.977401,0.970093,predict_proba
+Shallow Decision Tree,854,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,predict_proba
+XGBoost,854,0.996487,0.996568,0.995962,0.996263,0.999959,0.996241,0.998117,0.997178,predict_proba

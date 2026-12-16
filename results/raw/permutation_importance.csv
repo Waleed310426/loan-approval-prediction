@@ -1,0 +1,67 @@
+model,feature,eval_split,metric,n_repeats,seed,importance_mean,importance_std
+KNN,no_of_dependents,held_out_test_854,f1_macro,30,42,0.006341,0.006238
+KNN,education,held_out_test_854,f1_macro,30,42,0.005335,0.003683
+KNN,self_employed,held_out_test_854,f1_macro,30,42,-0.002416,0.004336
+KNN,income_annum,held_out_test_854,f1_macro,30,42,0.04642,0.008803
+KNN,loan_amount,held_out_test_854,f1_macro,30,42,0.085872,0.012184
+KNN,loan_term,held_out_test_854,f1_macro,30,42,0.035787,0.007286
+KNN,cibil_score,held_out_test_854,f1_macro,30,42,0.387813,0.015896
+KNN,residential_assets_value,held_out_test_854,f1_macro,30,42,0.022441,0.006094
+KNN,commercial_assets_value,held_out_test_854,f1_macro,30,42,0.016599,0.006246
+KNN,luxury_assets_value,held_out_test_854,f1_macro,30,42,0.030634,0.006264
+KNN,bank_asset_value,held_out_test_854,f1_macro,30,42,0.018258,0.004454
+Logistic Regression,no_of_dependents,held_out_test_854,f1_macro,30,42,0.000253,0.002495
+Logistic Regression,education,held_out_test_854,f1_macro,30,42,-6.1e-05,0.001574
+Logistic Regression,self_employed,held_out_test_854,f1_macro,30,42,0.000869,0.00092
+Logistic Regression,income_annum,held_out_test_854,f1_macro,30,42,0.108568,0.010843
+Logistic Regression,loan_amount,held_out_test_854,f1_macro,30,42,0.094518,0.011353
+Logistic Regression,loan_term,held_out_test_854,f1_macro,30,42,0.005009,0.005535
+Logistic Regression,cibil_score,held_out_test_854,f1_macro,30,42,0.39683,0.014774
+Logistic Regression,residential_assets_value,held_out_test_854,f1_macro,30,42,-0.000192,0.001412
+Logistic Regression,commercial_assets_value,held_out_test_854,f1_macro,30,42,0.001661,0.001591
+Logistic Regression,luxury_assets_value,held_out_test_854,f1_macro,30,42,0.000708,0.001252
+Logistic Regression,bank_asset_value,held_out_test_854,f1_macro,30,42,-0.001401,0.002053
+SVM,no_of_dependents,held_out_test_854,f1_macro,30,42,0.004891,0.004056
+SVM,education,held_out_test_854,f1_macro,30,42,-0.003569,0.003082
+SVM,self_employed,held_out_test_854,f1_macro,30,42,0.00639,0.00203
+SVM,income_annum,held_out_test_854,f1_macro,30,42,0.118662,0.012146
+SVM,loan_amount,held_out_test_854,f1_macro,30,42,0.204094,0.01326
+SVM,loan_term,held_out_test_854,f1_macro,30,42,0.049903,0.007896
+SVM,cibil_score,held_out_test_854,f1_macro,30,42,0.422949,0.015089
+SVM,residential_assets_value,held_out_test_854,f1_macro,30,42,0.025324,0.004204
+SVM,commercial_assets_value,held_out_test_854,f1_macro,30,42,0.018069,0.005179
+SVM,luxury_assets_value,held_out_test_854,f1_macro,30,42,0.048163,0.005442
+SVM,bank_asset_value,held_out_test_854,f1_macro,30,42,0.015568,0.00427
+Random Forest,no_of_dependents,held_out_test_854,f1_macro,30,42,0.0,0.0
+Random Forest,education,held_out_test_854,f1_macro,30,42,0.0,0.0
+Random Forest,self_employed,held_out_test_854,f1_macro,30,42,0.0,0.0
+Random Forest,income_annum,held_out_test_854,f1_macro,30,42,0.029984,0.004745
+Random Forest,loan_amount,held_out_test_854,f1_macro,30,42,0.166743,0.008203
+Random Forest,loan_term,held_out_test_854,f1_macro,30,42,0.060786,0.007286
+Random Forest,cibil_score,held_out_test_854,f1_macro,30,42,0.460637,0.014873
+Random Forest,residential_assets_value,held_out_test_854,f1_macro,30,42,0.006103,0.002009
+Random Forest,commercial_assets_value,held_out_test_854,f1_macro,30,42,0.004652,0.001322
+Random Forest,luxury_assets_value,held_out_test_854,f1_macro,30,42,0.023725,0.004605
+Random Forest,bank_asset_value,held_out_test_854,f1_macro,30,42,0.003614,0.001299
+Shallow Decision Tree,no_of_dependents,held_out_test_854,f1_macro,30,42,0.0,0.0
+Shallow Decision Tree,education,held_out_test_854,f1_macro,30,42,0.0,0.0
+Shallow Decision Tree,self_employed,held_out_test_854,f1_macro,30,42,0.0,0.0
+Shallow Decision Tree,income_annum,held_out_test_854,f1_macro,30,42,0.030135,0.004734
+Shallow Decision Tree,loan_amount,held_out_test_854,f1_macro,30,42,0.174636,0.007337
+Shallow Decision Tree,loan_term,held_out_test_854,f1_macro,30,42,0.060356,0.007412
+Shallow Decision Tree,cibil_score,held_out_test_854,f1_macro,30,42,0.46096,0.014901
+Shallow Decision Tree,residential_assets_value,held_out_test_854,f1_macro,30,42,0.008423,0.002211
+Shallow Decision Tree,commercial_assets_value,held_out_test_854,f1_macro,30,42,0.006394,0.001462
+Shallow Decision Tree,luxury_assets_value,held_out_test_854,f1_macro,30,42,0.040571,0.005003
+Shallow Decision Tree,bank_asset_value,held_out_test_854,f1_macro,30,42,0.005273,0.00135
+XGBoost,no_of_dependents,held_out_test_854,f1_macro,30,42,0.0,0.0
+XGBoost,education,held_out_test_854,f1_macro,30,42,0.0,0.0
+XGBoost,self_employed,held_out_test_854,f1_macro,30,42,0.0,0.0
+XGBoost,income_annum,held_out_test_854,f1_macro,30,42,0.029096,0.004758
+XGBoost,loan_amount,held_out_test_854,f1_macro,30,42,0.165467,0.007595
+XGBoost,loan_term,held_out_test_854,f1_macro,30,42,0.059306,0.007585
+XGBoost,cibil_score,held_out_test_854,f1_macro,30,42,0.45852,0.01495
+XGBoost,residential_assets_value,held_out_test_854,f1_macro,30,42,0.004606,0.001871
+XGBoost,commercial_assets_value,held_out_test_854,f1_macro,30,42,0.003196,0.00135
+XGBoost,luxury_assets_value,held_out_test_854,f1_macro,30,42,0.03141,0.004161
+XGBoost,bank_asset_value,held_out_test_854,f1_macro,30,42,0.002159,0.001108

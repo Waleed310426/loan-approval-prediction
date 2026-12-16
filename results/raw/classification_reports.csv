@@ -1,0 +1,37 @@
+model,class_or_avg,precision,recall,f1_score,support
+Majority Baseline,Rejected,0.0,0.0,0.0,323
+Majority Baseline,Approved,0.62178,1.0,0.766787,531
+Majority Baseline,macro avg,0.31089,0.5,0.383394,854
+Majority Baseline,weighted avg,0.38661,0.62178,0.476773,854
+KNN,Rejected,0.92953,0.857585,0.89211,323
+KNN,Approved,0.917266,0.960452,0.938362,531
+KNN,macro avg,0.923398,0.909019,0.915236,854
+KNN,weighted avg,0.921905,0.921546,0.920869,854
+Logistic Regression,Rejected,0.904153,0.876161,0.889937,323
+Logistic Regression,Approved,0.926063,0.943503,0.934701,531
+Logistic Regression,macro avg,0.915108,0.909832,0.912319,854
+Logistic Regression,weighted avg,0.917776,0.918033,0.917771,854
+SVM,Rejected,0.955836,0.93808,0.946875,323
+SVM,Approved,0.962756,0.973635,0.968165,531
+SVM,macro avg,0.959296,0.955858,0.95752,854
+SVM,weighted avg,0.960139,0.960187,0.960113,854
+Random Forest,Rejected,1.0,0.996904,0.99845,323
+Random Forest,Approved,0.99812,1.0,0.999059,531
+Random Forest,macro avg,0.99906,0.998452,0.998754,854
+Random Forest,weighted avg,0.998831,0.998829,0.998829,854
+Score-only Decision Stump,Rejected,0.927536,0.990712,0.958084,323
+Score-only Decision Stump,Approved,0.994106,0.952919,0.973077,531
+Score-only Decision Stump,macro avg,0.960821,0.971816,0.96558,854
+Score-only Decision Stump,weighted avg,0.968928,0.967213,0.967406,854
+Score + Term Tree,Rejected,0.961905,0.93808,0.949843,323
+Score + Term Tree,Approved,0.962894,0.977401,0.970093,531
+Score + Term Tree,macro avg,0.9624,0.957741,0.959968,854
+Score + Term Tree,weighted avg,0.96252,0.962529,0.962434,854
+Shallow Decision Tree,Rejected,1.0,1.0,1.0,323
+Shallow Decision Tree,Approved,1.0,1.0,1.0,531
+Shallow Decision Tree,macro avg,1.0,1.0,1.0,854
+Shallow Decision Tree,weighted avg,1.0,1.0,1.0,854
+XGBoost,Rejected,0.996894,0.993808,0.995349,323
+XGBoost,Approved,0.996241,0.998117,0.997178,531
+XGBoost,macro avg,0.996568,0.995962,0.996263,854
+XGBoost,weighted avg,0.996488,0.996487,0.996486,854

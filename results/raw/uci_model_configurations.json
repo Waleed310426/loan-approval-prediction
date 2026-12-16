@@ -1,0 +1,89 @@
+{
+  "Majority Baseline": {
+    "cv_best_params": {
+      "classifier__strategy": "most_frequent"
+    },
+    "holdout_train_best_params": {
+      "classifier__strategy": "most_frequent"
+    },
+    "uci_seed": 42
+  },
+  "KNN": {
+    "cv_best_params": {
+      "classifier__metric": "manhattan",
+      "classifier__n_neighbors": 5,
+      "classifier__weights": "uniform"
+    },
+    "holdout_train_best_params": {
+      "classifier__metric": "manhattan",
+      "classifier__n_neighbors": 11,
+      "classifier__weights": "uniform"
+    },
+    "uci_seed": 42
+  },
+  "Logistic Regression": {
+    "cv_best_params": {
+      "classifier__C": 0.1,
+      "classifier__solver": "lbfgs"
+    },
+    "holdout_train_best_params": {
+      "classifier__C": 0.01,
+      "classifier__solver": "liblinear"
+    },
+    "uci_seed": 42
+  },
+  "SVM": {
+    "cv_best_params": {
+      "classifier__C": 1.0,
+      "classifier__gamma": "scale",
+      "classifier__kernel": "rbf"
+    },
+    "holdout_train_best_params": {
+      "classifier__C": 0.1,
+      "classifier__gamma": "scale",
+      "classifier__kernel": "linear"
+    },
+    "uci_seed": 42
+  },
+  "Random Forest": {
+    "cv_best_params": {
+      "classifier__max_depth": 4,
+      "classifier__min_samples_leaf": 3,
+      "classifier__n_estimators": 200
+    },
+    "holdout_train_best_params": {
+      "classifier__max_depth": 4,
+      "classifier__min_samples_leaf": 1,
+      "classifier__n_estimators": 200
+    },
+    "uci_seed": 42
+  },
+  "Shallow Decision Tree": {
+    "cv_best_params": {
+      "classifier__criterion": "gini",
+      "classifier__max_depth": 4,
+      "classifier__min_samples_leaf": 1
+    },
+    "holdout_train_best_params": {
+      "classifier__criterion": "entropy",
+      "classifier__max_depth": 5,
+      "classifier__min_samples_leaf": 1
+    },
+    "uci_seed": 42
+  },
+  "XGBoost": {
+    "cv_best_params": {
+      "classifier__learning_rate": 0.05,
+      "classifier__max_depth": 3,
+      "classifier__n_estimators": 200,
+      "classifier__reg_lambda": 5.0
+    },
+    "holdout_train_best_params": {
+      "classifier__learning_rate": 0.05,
+      "classifier__max_depth": 3,
+      "classifier__n_estimators": 200,
+      "classifier__reg_lambda": 5.0
+    },
+    "uci_seed": 42
+  }
+}

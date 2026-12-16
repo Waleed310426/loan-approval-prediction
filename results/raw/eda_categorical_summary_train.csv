@@ -1,0 +1,5 @@
+feature,level,approved_count,rejected_count,total_count,approval_rate
+education,Graduate,1069,641,1710,0.625146
+education,Not Graduate,1056,649,1705,0.619355
+self_employed,No,1047,646,1693,0.618429
+self_employed,Yes,1078,644,1722,0.626016

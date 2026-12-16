@@ -1,0 +1,28 @@
+model,group,metric,point_estimate,ci_lower_95,ci_upper_95,method,n_resamples,seed
+Majority Baseline,overall_test_set,accuracy,0.62178,0.587822,0.654567,percentile_bootstrap,1000,42
+Majority Baseline,overall_test_set,f1_macro,0.383394,0.370206,0.395612,percentile_bootstrap,1000,42
+Majority Baseline,overall_test_set,roc_auc,0.5,0.5,0.5,percentile_bootstrap,1000,42
+KNN,overall_test_set,accuracy,0.921546,0.901639,0.937939,percentile_bootstrap,1000,42
+KNN,overall_test_set,f1_macro,0.915236,0.89386,0.933138,percentile_bootstrap,1000,42
+KNN,overall_test_set,roc_auc,0.980608,0.972478,0.98668,percentile_bootstrap,1000,42
+Logistic Regression,overall_test_set,accuracy,0.918033,0.899297,0.935597,percentile_bootstrap,1000,42
+Logistic Regression,overall_test_set,f1_macro,0.912319,0.892411,0.93107,percentile_bootstrap,1000,42
+Logistic Regression,overall_test_set,roc_auc,0.973495,0.963174,0.982638,percentile_bootstrap,1000,42
+SVM,overall_test_set,accuracy,0.960187,0.946136,0.971926,percentile_bootstrap,1000,42
+SVM,overall_test_set,f1_macro,0.95752,0.942547,0.970681,percentile_bootstrap,1000,42
+SVM,overall_test_set,roc_auc,0.994027,0.990897,0.996561,percentile_bootstrap,1000,42
+Random Forest,overall_test_set,accuracy,0.998829,0.996487,1.0,percentile_bootstrap,1000,42
+Random Forest,overall_test_set,f1_macro,0.998754,0.996194,1.0,percentile_bootstrap,1000,42
+Random Forest,overall_test_set,roc_auc,1.0,1.0,1.0,percentile_bootstrap,1000,42
+Score-only Decision Stump,overall_test_set,accuracy,0.967213,0.954333,0.978923,percentile_bootstrap,1000,42
+Score-only Decision Stump,overall_test_set,f1_macro,0.96558,0.951474,0.977802,percentile_bootstrap,1000,42
+Score-only Decision Stump,overall_test_set,roc_auc,0.971816,0.96035,0.98156,percentile_bootstrap,1000,42
+Score + Term Tree,overall_test_set,accuracy,0.962529,0.948478,0.97541,percentile_bootstrap,1000,42
+Score + Term Tree,overall_test_set,f1_macro,0.959968,0.945207,0.973682,percentile_bootstrap,1000,42
+Score + Term Tree,overall_test_set,roc_auc,0.99059,0.981332,0.997838,percentile_bootstrap,1000,42
+Shallow Decision Tree,overall_test_set,accuracy,1.0,1.0,1.0,percentile_bootstrap,1000,42
+Shallow Decision Tree,overall_test_set,f1_macro,1.0,1.0,1.0,percentile_bootstrap,1000,42
+Shallow Decision Tree,overall_test_set,roc_auc,1.0,1.0,1.0,percentile_bootstrap,1000,42
+XGBoost,overall_test_set,accuracy,0.996487,0.992945,1.0,percentile_bootstrap,1000,42
+XGBoost,overall_test_set,f1_macro,0.996263,0.992216,1.0,percentile_bootstrap,1000,42
+XGBoost,overall_test_set,roc_auc,0.999959,0.999853,1.0,percentile_bootstrap,1000,42

@@ -1,0 +1,10 @@
+model,applicable_to_uci,note,cv_accuracy_mean,cv_accuracy_std,cv_f1_macro_mean,cv_f1_macro_std,cv_roc_auc_mean,holdout_accuracy,holdout_precision_macro,holdout_recall_macro,holdout_f1_macro,holdout_roc_auc,holdout_tn,holdout_fp,holdout_fn,holdout_tp
+Majority Baseline,True,"Independent UCI Credit Approval experiment (690x16, anonymized A1..A15)",0.555072,0.003969,0.35694,0.001643,0.5,0.557971,0.278986,0.5,0.35814,0.5,77.0,0.0,61.0,0.0
+KNN,True,"Independent UCI Credit Approval experiment (690x16, anonymized A1..A15)",0.869565,0.015372,0.866915,0.01552,0.906263,0.869565,0.885118,0.857569,0.863965,0.956781,74.0,3.0,15.0,46.0
+Logistic Regression,True,"Independent UCI Credit Approval experiment (690x16, anonymized A1..A15)",0.863768,0.045658,0.862618,0.045181,0.929729,0.833333,0.843409,0.821695,0.826699,0.942304,71.0,6.0,17.0,44.0
+SVM,True,"Independent UCI Credit Approval experiment (690x16, anonymized A1..A15)",0.86087,0.041438,0.860289,0.041276,0.930801,0.913043,0.915073,0.920375,0.912879,0.9538,66.0,11.0,1.0,60.0
+Random Forest,True,"Independent UCI Credit Approval experiment (690x16, anonymized A1..A15)",0.872464,0.043959,0.870438,0.043642,0.936238,0.884058,0.88564,0.879072,0.88157,0.960826,71.0,6.0,10.0,51.0
+Score-only Decision Stump,False,Excluded: requires domain-named cibil_score/loan_term not present in anonymized UCI A1..A15.,,,,,,,,,,,,,,
+Score + Term Tree,False,Excluded: requires domain-named cibil_score/loan_term not present in anonymized UCI A1..A15.,,,,,,,,,,,,,,
+Shallow Decision Tree,True,"Independent UCI Credit Approval experiment (690x16, anonymized A1..A15)",0.86087,0.036736,0.858427,0.037508,0.911713,0.884058,0.881905,0.884181,0.882852,0.949542,68.0,9.0,7.0,54.0
+XGBoost,True,"Independent UCI Credit Approval experiment (690x16, anonymized A1..A15)",0.872464,0.043053,0.870984,0.043341,0.937883,0.891304,0.890385,0.888972,0.889629,0.963807,70.0,7.0,8.0,53.0

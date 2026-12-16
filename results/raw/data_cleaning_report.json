@@ -1,0 +1,106 @@
+{
+  "kaggle_loan_approval": {
+    "dataset": "kaggle_loan_approval",
+    "rows_before": 4269,
+    "cols_before": 13,
+    "rows_after": 4269,
+    "cols_after": 14,
+    "missing_total": 0,
+    "missing_by_column": {
+      "loan_id": 0,
+      "no_of_dependents": 0,
+      "education": 0,
+      "self_employed": 0,
+      "income_annum": 0,
+      "loan_amount": 0,
+      "loan_term": 0,
+      "cibil_score": 0,
+      "residential_assets_value": 0,
+      "commercial_assets_value": 0,
+      "luxury_assets_value": 0,
+      "bank_asset_value": 0,
+      "loan_status": 0
+    },
+    "duplicates_removed": 0,
+    "negative_residential_assets_count": 28,
+    "negative_residential_assets_min": -100000,
+    "negative_residential_loan_ids": [
+      60,
+      197,
+      560,
+      703,
+      738,
+      785,
+      905,
+      1090,
+      1164,
+      1351,
+      1393,
+      1774,
+      1807,
+      1867,
+      1934,
+      1951,
+      2708,
+      3020,
+      3165,
+      3181,
+      3432,
+      3731,
+      3748,
+      3963,
+      4077,
+      4131,
+      4207,
+      4244
+    ],
+    "target_distribution": {
+      "Approved": 2656,
+      "Rejected": 1613
+    },
+    "cleaning_rules": [
+      "Strip leading/trailing whitespace from column headers and string values.",
+      "Verify unique loan_id and binary target domain {Approved, Rejected}.",
+      "Check duplicates (0 found) and missing values (0 found); no scaling or imputation fitted.",
+      "Preserve negative residential_assets_value rows for sensitivity analysis (Stage 5)."
+    ]
+  },
+  "uci_credit_approval": {
+    "dataset": "uci_credit_approval",
+    "rows_before": 690,
+    "cols_before": 16,
+    "rows_after": 690,
+    "cols_after": 18,
+    "missing_total": 67,
+    "cases_with_missing": 37,
+    "missing_by_column": {
+      "A1": 12,
+      "A2": 12,
+      "A3": 0,
+      "A4": 6,
+      "A5": 6,
+      "A6": 9,
+      "A7": 9,
+      "A8": 0,
+      "A9": 0,
+      "A10": 0,
+      "A11": 0,
+      "A12": 0,
+      "A13": 0,
+      "A14": 13,
+      "A15": 0,
+      "A16": 0
+    },
+    "duplicates_detected_not_dropped": 0,
+    "target_distribution": {
+      "-": 383,
+      "+": 307
+    },
+    "cleaning_rules": [
+      "Parse crx.data without header into A1..A16 and treat '?' as NaN.",
+      "Cast continuous columns (A2, A3, A8, A11, A14, A15) to numeric; strip strings.",
+      "Assign deterministic uci_id (1..690) and binary target y (+ -> 1, - -> 0).",
+      "Do NOT impute missing values before train/test splitting (imputed inside CV folds)."
+    ]
+  }
+}

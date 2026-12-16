@@ -1,0 +1,37 @@
+{
+  "global_seed": 42,
+  "train_test_split_seed": 42,
+  "cv_seed": 42,
+  "nested_outer_cv_seed": 42,
+  "nested_inner_cv_seed": 100,
+  "uci_cv_seed": 42,
+  "smote_nc_seed": 42,
+  "bootstrap_seed": 42,
+  "permutation_importance_seed": 42,
+  "models": {
+    "Majority Baseline": null,
+    "KNN": null,
+    "Logistic Regression": 42,
+    "SVM": 42,
+    "Random Forest": 42,
+    "Score-only Decision Stump": 42,
+    "Score + Term Tree": 42,
+    "Shallow Decision Tree": 42,
+    "XGBoost": 42
+  },
+  "protocol_parameters": {
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "nested_outer_folds": 5,
+    "nested_outer_repeats": 3,
+    "nested_inner_folds": 3,
+    "bootstrap_resamples": 1000,
+    "permutation_repeats": 30,
+    "timing_repeats": 5,
+    "primary_selection_metric": "macro_f1",
+    "positive_class_label": "Approved",
+    "positive_class_value": 1,
+    "negative_class_label": "Rejected",
+    "negative_class_value": 0
+  }
+}

@@ -1,0 +1,7 @@
+check_id,dataset,expected,observed,status
+KAGGLE_SHAPE,kaggle_loan_approval,4269 x 13 raw,4269 x 13,PASS
+KAGGLE_TARGET_BALANCE,kaggle_loan_approval,"Approved=2656, Rejected=1613","{""Approved"": 2656, ""Rejected"": 1613}",PASS
+KAGGLE_NEGATIVE_ASSETS,kaggle_loan_approval,Flag negative residential_assets_value for Stage 5 sensitivity,"count=28, min=-100000",WARN_FLAGGED_FOR_SENSITIVITY
+UCI_SHAPE_OFFICIAL,uci_credit_approval,690 x 16 raw,690 x 16,PASS
+UCI_CLASS_BALANCE,uci_credit_approval,"+=307, -=383","{""-"": 383, ""+"": 307}",PASS
+UCI_MISSING_SPEC,uci_credit_approval,"37 cases, 67 missing entries matching crx.names","cases=37, entries=67",PASS

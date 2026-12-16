@@ -1,0 +1,3 @@
+dataset,title,url,doi,license,rows,raw_columns,verified_timestamp_utc
+kaggle_loan_approval,Loan Approval Prediction Dataset,https://www.kaggle.com/datasets/architsharma01/loan-approval-prediction-dataset,N/A,Pending author/Kaggle page license verification prior to redistributing raw CSV publicly; raw Kaggle CSV kept out of public git package.,4269,13,2026-12-16T14:24:33.082305+00:00
+uci_credit_approval,Credit Approval (UCI ML Repository Dataset #27),https://archive.ics.uci.edu/dataset/27/credit+approval,10.24432/C5Q306,CC BY 4.0,690,16,2026-12-16T14:24:33.082305+00:00
